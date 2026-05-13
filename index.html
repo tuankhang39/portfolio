@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lê Tuấn Khang — Fullstack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050508;--s1:#0d0d14;--s2:#12121c;--s3:#1a1a28;
+  --border:#1e1e2e;--border2:#2a2a40;
+  --acc:#00f5a0;--acc2:#00d9f5;--acc3:#f5a000;
+  --text:#e8e8f0;--muted:#6b6b8a;--muted2:#9494b0;
+  --font-main:'Outfit',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --font-display:'Syne',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-main);overflow-x:hidden;line-height:1.6}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;width:10px;height:10px;background:var(--acc);border-radius:50%;pointer-events:none;z-index:99999;transition:transform 0.15s;mix-blend-mode:screen}
+.cursor-trail{position:fixed;width:32px;height:32px;border:1px solid rgba(0,245,160,0.3);border-radius:50%;pointer-events:none;z-index:99998;transition:all 0.12s ease}
+
+/* ── NOISE ── */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.5}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--acc);border-radius:4px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 56px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(5,5,8,0.7);border-bottom:1px solid rgba(255,255,255,0.04)}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--acc);letter-spacing:-1px;text-decoration:none}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links a{font-family:var(--font-mono);font-size:11px;color:var(--muted2);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--acc)}
+.lang-toggle{display:flex;background:var(--s2);border:1px solid var(--border2);border-radius:100px;padding:3px;gap:2px}
+.lang-btn{font-family:var(--font-mono);font-size:11px;padding:5px 12px;border-radius:100px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:.05em}
+.lang-btn.active{background:var(--acc);color:#000;font-weight:700}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 56px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,160,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,160,.04) 1px,transparent 1px);background-size:48px 48px}
+.hero-orb1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,160,.07) 0%,transparent 70%);top:-200px;right:-100px;animation:float1 8s ease-in-out infinite}
+.hero-orb2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,217,245,.05) 0%,transparent 70%);bottom:-100px;left:200px;animation:float2 10s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.05)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+
+.hero-content{position:relative;z-index:1;max-width:860px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--acc);padding:8px 18px;border:1px solid rgba(0,245,160,.25);border-radius:100px;margin-bottom:36px;opacity:0;animation:fadeUp .6s ease forwards .2s}
+.hero-tag::before{content:'';width:7px;height:7px;background:var(--acc);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,245,160,.4)}50%{opacity:.4;box-shadow:0 0 0 6px transparent}}
+
+.hero-name{font-family:var(--font-display);font-weight:800;font-size:clamp(56px,9vw,110px);line-height:.9;letter-spacing:-4px;margin-bottom:28px;opacity:0;animation:fadeUp .7s ease forwards .35s}
+.hero-name .line1{display:block;color:var(--text)}
+.hero-name .line2{display:block;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-sub{font-size:18px;color:var(--muted2);max-width:500px;margin-bottom:48px;opacity:0;animation:fadeUp .7s ease forwards .5s;line-height:1.75}
+
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards .65s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-decoration:none;border:none;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-weight:700}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,245,160,.25)}
+.btn-secondary{background:transparent;border:1px solid var(--border2);color:var(--muted2)}
+.btn-secondary:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+
+.hero-3d-card{position:absolute;right:56px;top:40%;transform:translateY(-50%);width:300px;z-index:1;opacity:0;animation:fadeUp .8s ease forwards .9s}
+.card-3d{background:linear-gradient(135deg,var(--s2),var(--s3));border:1px solid var(--border2);border-radius:20px;padding:32px;transform-style:preserve-3d;transition:transform .1s ease;cursor:none}
+.card-3d-inner{transform:translateZ(20px)}
+.card-avatar{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:28px;color:#000;margin-bottom:20px}
+.card-name{font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px}
+.card-role{font-family:var(--font-mono);font-size:11px;color:var(--acc);letter-spacing:.08em;margin-bottom:20px}
+.card-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-stat{background:rgba(0,245,160,.05);border:1px solid rgba(0,245,160,.1);border-radius:10px;padding:12px;text-align:center}
+.card-stat-n{font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--acc);line-height:1}
+.card-stat-l{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTIONS ── */
+section{padding:100px 56px;border-top:1px solid var(--border)}
+.sec-label{font-family:var(--font-mono);font-size:11px;color:var(--acc);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,60px);letter-spacing:-2px;line-height:1;margin-bottom:56px}
+.sec-title span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── SKILLS ── */
+#skills{background:var(--s1)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.skill-cat-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:all .3s;transform-style:preserve-3d}
+.skill-cat-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(0,245,160,.04),transparent);opacity:0;transition:opacity .3s}
+.skill-cat-card:hover{border-color:rgba(0,245,160,.2);transform:translateY(-6px) rotateX(2deg);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 0 1px rgba(0,245,160,.06)}
+.skill-cat-card:hover::before{opacity:1}
+.skill-cat-label{font-family:var(--font-mono);font-size:10px;color:var(--acc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.skill-cat-label::before{content:'';width:20px;height:1px;background:var(--acc)}
+.tech-icons-grid{display:flex;flex-wrap:wrap;gap:10px}
+.tech-icon{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 8px;background:var(--s2);border:1px solid var(--border2);border-radius:10px;min-width:52px;transition:all .25s;cursor:default}
+.tech-icon:hover{border-color:rgba(0,245,160,.3);background:rgba(0,245,160,.04);transform:translateY(-3px) scale(1.05)}
+.tech-icon img{width:28px;height:28px;object-fit:contain;filter:brightness(.85);transition:filter .25s}
+.tech-icon:hover img{filter:brightness(1)}
+.tech-icon span{font-family:var(--font-mono);font-size:9px;color:var(--muted2);letter-spacing:.03em;white-space:nowrap}
+.tech-tag-pill{font-family:var(--font-mono);font-size:10px;padding:4px 10px;border:1px solid var(--border2);border-radius:100px;color:var(--muted2);background:var(--s2);transition:all .2s}
+.skill-cat-card:hover .tech-tag-pill{border-color:rgba(0,245,160,.15);color:var(--text)}
+
+/* ── EXPERIENCE ── */
+.exp-wrap{position:relative;padding-left:28px}
+.exp-wrap::before{content:'';position:absolute;left:0;top:16px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--acc) 0%,var(--acc2) 50%,transparent 100%)}
+.exp-block{position:relative;margin-bottom:72px;padding-left:36px}
+.exp-block::before{content:'';position:absolute;left:-5px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(0,245,160,.15),0 0 16px rgba(0,245,160,.4)}
+.exp-row{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.exp-date{font-family:var(--font-mono);font-size:11px;color:var(--acc2);letter-spacing:.06em}
+.exp-co{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;padding:3px 10px;background:var(--s2);border:1px solid var(--border);border-radius:4px}
+.exp-h{font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:-.5px;margin-bottom:4px}
+.exp-proj{font-size:14px;color:var(--acc);font-weight:600;margin-bottom:16px;letter-spacing:.02em}
+.exp-ul{list-style:none;margin-bottom:20px;display:flex;flex-direction:column;gap:9px}
+.exp-ul li{display:flex;gap:12px;font-size:14px;color:var(--muted2);line-height:1.65}
+.exp-ul li::before{content:'▸';color:var(--acc);flex-shrink:0;margin-top:1px;font-size:11px}
+.exp-tech-row{display:flex;flex-wrap:wrap;gap:8px}
+.exp-badge{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;color:var(--acc);padding:4px 10px;border:1px solid rgba(0,245,160,.2);border-radius:6px;background:rgba(0,245,160,.04)}
+.exp-badge img{width:14px;height:14px;object-fit:contain;filter:brightness(.8)}
+
+/* ── EDUCATION ── */
+#education{background:var(--s1)}
+.edu-3d{perspective:1000px}
+.edu-card{background:linear-gradient(135deg,var(--s2),var(--s3));border:1px solid var(--border2);border-radius:20px;padding:40px;max-width:640px;display:flex;gap:28px;align-items:flex-start;transform-style:preserve-3d;transition:transform .2s,box-shadow .2s;cursor:default}
+.edu-card:hover{transform:rotateX(3deg) rotateY(-2deg) translateZ(10px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(0,245,160,.06)}
+.edu-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(0,245,160,.15),rgba(0,217,245,.1));border:1px solid rgba(0,245,160,.2);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;transform:translateZ(20px)}
+.edu-h{font-family:var(--font-display);font-weight:700;font-size:21px;margin-bottom:6px;letter-spacing:-.3px}
+.edu-sch{font-size:14px;color:var(--muted2);margin-bottom:10px}
+.edu-date{font-family:var(--font-mono);font-size:12px;color:var(--acc);letter-spacing:.06em}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px}
+.contact-card{display:flex;gap:16px;align-items:center;padding:24px;border:1px solid var(--border2);border-radius:14px;text-decoration:none;color:inherit;background:var(--s1);transition:all .3s;transform-style:preserve-3d}
+.contact-card:hover{border-color:rgba(0,245,160,.25);background:rgba(0,245,160,.03);transform:translateY(-4px) rotateX(3deg);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.contact-icon-wrap{width:48px;height:48px;border-radius:12px;background:rgba(0,245,160,.07);border:1px solid rgba(0,245,160,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.contact-lbl{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.contact-val{font-size:13px;color:var(--text);font-weight:500}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify-content:space-between;align-items:center}
+.footer-l{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.footer-r{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.footer-r span{color:var(--acc)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  #hero,section{padding:80px 24px}
+  .hero-3d-card{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="trail"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">LTK.</a>
+  <ul class="nav-links">
+    <li><a href="#skills" data-vi="Kỹ năng" data-en="Skills">Kỹ năng</a></li>
+    <li><a href="#experience" data-vi="Kinh nghiệm" data-en="Experience">Kinh nghiệm</a></li>
+    <li><a href="#education" data-vi="Học vấn" data-en="Education">Học vấn</a></li>
+    <li><a href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a></li>
+    <li>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span data-vi="Sẵn sàng cho cơ hội mới" data-en="Open to new opportunities">Sẵn sàng cho cơ hội mới</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="line1">Lê Tuấn</span>
+      <span class="line2">Khang.</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-vi="Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng phát triển thành Technical Leader, kết hợp engineering vững chắc với AI &amp; Data." 
+            data-en="Fullstack Developer · 4 years building &amp; shipping modern web applications. Aiming to grow into a Technical Leader, bridging solid engineering with AI &amp; Data.">Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng phát triển thành Technical Leader, kết hợp engineering vững chắc với AI &amp; Data.</span>
+    </p>
+    <div class="hero-btns">
+      <a href="mailto:Khangletuan098@gmail.com" class="btn btn-primary">
+        ✉ <span data-vi="Liên hệ ngay" data-en="Get in touch">Liên hệ ngay</span>
+      </a>
+      <a href="https://www.linkedin.com/in/tuankhang-it/" target="_blank" class="btn btn-secondary">
+        LinkedIn →
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-3d-card">
+    <div class="card-3d" id="hero3d">
+      <div class="card-3d-inner">
+        <div class="card-avatar">LK</div>
+        <div class="card-name">Lê Tuấn Khang</div>
+        <div class="card-role">FULLSTACK DEVELOPER</div>
+        <div class="card-stat-row">
+          <div class="card-stat"><div class="card-stat-n">4+</div><div class="card-stat-l" data-vi="Năm KN" data-en="Years exp">Năm KN</div></div>
+          <div class="card-stat"><div class="card-stat-n">3</div><div class="card-stat-l" data-vi="Dự án lớn" data-en="Projects">Dự án lớn</div></div>
+          <div class="card-stat"><div class="card-stat-n">12+</div><div class="card-stat-l" data-vi="Công nghệ" data-en="Technologies">Công nghệ</div></div>
+          <div class="card-stat"><div class="card-stat-n">∞</div><div class="card-stat-l" data-vi="Học hỏi" data-en="Learning">Học hỏi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="sec-label" data-vi="01 / Kỹ năng" data-en="01 / Skills">01 / Kỹ năng</div>
+    <div class="sec-title"><span data-vi="Công nghệ" data-en="Technologies">Công nghệ</span></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-cat-card reveal reveal-delay-1">
+      <div class="skill-cat-label" data-vi="Ngôn ngữ" data-en="Languages">Ngôn ngữ</div>
+      <div class="tech-icons-grid">
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript"/><span>TypeScript</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"/><span>JavaScript</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="NodeJS"/><span>Node.js</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"/><span>Python</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat-card reveal reveal-delay-2">
+      <div class="skill-cat-label" data-vi="Frameworks" data-en="Frameworks">Frameworks</div>
+      <div class="tech-icons-grid">
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"/><span>React</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt="NestJS"/><span>NestJS</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI"/><span>FastAPI</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="Redux"/><span>Redux</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind"/><span>Tailwind</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" alt="MUI"/><span>MUI</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat-card reveal reveal-delay-3">
+      <div class="skill-cat-label" data-vi="Cơ sở dữ liệu" data-en="Databases">Cơ sở dữ liệu</div>
+      <div class="tech-icons-grid">
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL"/><span>PostgreSQL</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"/><span>MySQL</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="MSSQL"/><span>MSSQL</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat-card reveal reveal-delay-4">
+      <div class="skill-cat-label" data-vi="DevOps & Cloud" data-en="DevOps & Cloud">DevOps &amp; Cloud</div>
+      <div class="tech-icons-grid">
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"/><span>Docker</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS"/><span>AWS</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure"/><span>Azure</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="filter:invert(1) brightness(.85)"/><span>GitHub</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"/><span>GraphQL</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" alt="Jest"/><span>Jest</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat-card reveal">
+      <div class="skill-cat-label" data-vi="Phương pháp" data-en="Methodology">Phương pháp</div>
+      <div class="tech-icons-grid">
+        <span class="tech-tag-pill">Agile / Scrum</span>
+        <span class="tech-tag-pill">REST API</span>
+        <span class="tech-tag-pill">CI / CD</span>
+        <span class="tech-tag-pill">Code Review</span>
+        <span class="tech-tag-pill">TDD</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="sec-label" data-vi="02 / Kinh nghiệm" data-en="02 / Experience">02 / Kinh nghiệm</div>
+    <div class="sec-title"><span data-vi="Dự án" data-en="Projects">Dự án</span></div>
+  </div>
+
+  <div class="exp-wrap">
+
+    <div class="exp-block reveal">
+      <div class="exp-row">
+        <span class="exp-date">08/2023 — 05/2026</span>
+        <span class="exp-co">TMA Solution</span>
+      </div>
+      <div class="exp-h">Fullstack Developer</div>
+      <div class="exp-proj">CINAREO — Workforce Management</div>
+      <ul class="exp-ul">
+        <li><span data-vi="Phối hợp với khách hàng phân tích yêu cầu, lên kế hoạch và triển khai giải pháp tùy chỉnh." data-en="Collaborated with clients to gather requirements, plan projects, and deliver tailored solutions.">Phối hợp với khách hàng phân tích yêu cầu, lên kế hoạch và triển khai giải pháp tùy chỉnh.</span></li>
+        <li><span data-vi="Xây dựng mô phỏng toàn bộ luồng call center: tiếp nhận, định tuyến, phản hồi agent, ghi log để dự báo vận hành." data-en="Built a call center workflow simulation covering intake, routing, agent responses, and data logging to forecast trends.">Xây dựng mô phỏng toàn bộ luồng call center: tiếp nhận, định tuyến, phản hồi agent, ghi log để dự báo vận hành.</span></li>
+        <li><span data-vi="Phát triển UI với React.js, Redux và Material UI cho responsive design tối ưu." data-en="Developed UIs with React.js, integrating Redux for state management and Material UI for responsive design.">Phát triển UI với React.js, Redux và Material UI cho responsive design tối ưu.</span></li>
+        <li><span data-vi="Thiết kế và tối ưu RESTful APIs, hiệu năng database với NestJS trong team 5 developers." data-en="Designed and optimized RESTful APIs and database performance using NestJS in a team of 5.">Thiết kế và tối ưu RESTful APIs, hiệu năng database với NestJS trong team 5 developers.</span></li>
+        <li><span data-vi="Tham gia Docker &amp; CI/CD pipelines để duy trì quy trình deploy nhất quán giữa các môi trường." data-en="Collaborated on Docker and CI/CD pipelines to maintain consistent deployment across environments.">Tham gia Docker &amp; CI/CD pipelines để duy trì quy trình deploy nhất quán giữa các môi trường.</span></li>
+      </ul>
+      <div class="exp-tech-row">
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg"/>Redux</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg"/>NestJS</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"/>FastAPI</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"/>AWS</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"/>PostgreSQL</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"/>Docker</span>
+      </div>
+    </div>
+
+    <div class="exp-block reveal">
+      <div class="exp-row">
+        <span class="exp-date">12/2022 — 08/2023</span>
+        <span class="exp-co">TMA Solution</span>
+      </div>
+      <div class="exp-h">Fullstack Developer</div>
+      <div class="exp-proj">24R-HUMANA — Information Marketplace</div>
+      <ul class="exp-ul">
+        <li><span data-vi="Xây dựng RESTful APIs, database và UI mượt mà, hiệu quả cùng đội nhóm." data-en="Built RESTful APIs, databases, and user-friendly UIs with the team.">Xây dựng RESTful APIs, database và UI mượt mà, hiệu quả cùng đội nhóm.</span></li>
+        <li><span data-vi="Tích hợp Azure Active Directory OAuth2.0 cho xác thực bảo mật và SSO trên các services." data-en="Integrated Azure AD OAuth2.0 for secure authentication and SSO across services.">Tích hợp Azure Active Directory OAuth2.0 cho xác thực bảo mật và SSO trên các services.</span></li>
+        <li><span data-vi="Tái cấu trúc frontend codebase, tách common components giảm code trùng lặp, tăng khả năng bảo trì." data-en="Refactored frontend codebase into reusable components, reducing duplication and improving maintainability.">Tái cấu trúc frontend codebase, tách common components giảm code trùng lặp, tăng khả năng bảo trì.</span></li>
+      </ul>
+      <div class="exp-tech-row">
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"/>Tailwind</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>Node.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg"/>Azure AD</span>
+      </div>
+    </div>
+
+    <div class="exp-block reveal">
+      <div class="exp-row">
+        <span class="exp-date">02/2022 — 12/2022</span>
+        <span class="exp-co">TMA Solution</span>
+      </div>
+      <div class="exp-h">Fullstack Developer</div>
+      <div class="exp-proj">DYNAGILITY — Engine 42</div>
+      <ul class="exp-ul">
+        <li><span data-vi="Phát triển và tối ưu GraphQL APIs với NestJS cho data querying và processing hiệu quả." data-en="Developed and optimized GraphQL APIs with NestJS for efficient data querying and processing.">Phát triển và tối ưu GraphQL APIs với NestJS cho data querying và processing hiệu quả.</span></li>
+        <li><span data-vi="Xây dựng UI tương tác với React.js và trực quan hóa dataset phức tạp bằng Plotly." data-en="Built interactive UIs with React.js and visualized complex datasets using Plotly.">Xây dựng UI tương tác với React.js và trực quan hóa dataset phức tạp bằng Plotly.</span></li>
+        <li><span data-vi="Tích hợp AWS data sources vào backend pipeline để hỗ trợ real-time data visualization." data-en="Integrated AWS data sources into the backend pipeline for real-time data visualization.">Tích hợp AWS data sources vào backend pipeline để hỗ trợ real-time data visualization.</span></li>
+      </ul>
+      <div class="exp-tech-row">
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg"/>NestJS</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg"/>GraphQL</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"/>AWS</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"/>PostgreSQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="sec-label" data-vi="03 / Học vấn" data-en="03 / Education">03 / Học vấn</div>
+    <div class="sec-title"><span data-vi="Nền tảng" data-en="Foundation">Nền tảng</span></div>
+  </div>
+  <div class="edu-3d reveal">
+    <div class="edu-card" id="eduCard">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-h" data-vi="Kỹ thuật Phần mềm" data-en="Software Engineering">Kỹ thuật Phần mềm</div>
+        <div class="edu-sch" data-vi="Trường ĐH Công nghiệp TP.HCM" data-en="Industrial University of Ho Chi Minh City">Trường ĐH Công nghiệp TP.HCM</div>
+        <div class="edu-date">08/2018 — 08/2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="sec-label" data-vi="04 / Liên hệ" data-en="04 / Contact">04 / Liên hệ</div>
+    <div class="sec-title"><span data-vi="Kết nối" data-en="Connect">Kết nối</span></div>
+  </div>
+  <div class="contact-grid">
+    <a href="tel:0976553787" class="contact-card reveal reveal-delay-1">
+      <div class="contact-icon-wrap">📱</div>
+      <div><div class="contact-lbl" data-vi="Điện thoại" data-en="Phone">Điện thoại</div><div class="contact-val">0976 553 787</div></div>
+    </a>
+    <a href="mailto:Khangletuan098@gmail.com" class="contact-card reveal reveal-delay-2">
+      <div class="contact-icon-wrap">✉️</div>
+      <div><div class="contact-lbl">Email</div><div class="contact-val">Khangletuan098@gmail.com</div></div>
+    </a>
+    <a href="https://www.linkedin.com/in/tuankhang-it/" target="_blank" class="contact-card reveal reveal-delay-3">
+      <div class="contact-icon-wrap">💼</div>
+      <div><div class="contact-lbl">LinkedIn</div><div class="contact-val">tuankhang-it</div></div>
+    </a>
+    <div class="contact-card reveal reveal-delay-4" style="cursor:default">
+      <div class="contact-icon-wrap">📍</div>
+      <div><div class="contact-lbl" data-vi="Địa điểm" data-en="Location">Địa điểm</div><div class="contact-val" data-vi="TP. Hồ Chí Minh, Việt Nam" data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh, Việt Nam</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-l">© 2026 Lê Tuấn Khang</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx-5+'px';
+  cursor.style.top=my-5+'px';
+});
+function animTrail(){
+  tx+=(mx-tx)*.15; ty+=(my-ty)*.15;
+  trail.style.left=tx-16+'px';
+  trail.style.top=ty-16+'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+document.querySelectorAll('a,button,.tech-icon,.contact-card,.skill-cat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';trail.style.transform='scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';trail.style.transform='scale(1)'});
+});
+
+// ── 3D HERO CARD ──
+const card = document.getElementById('hero3d');
+if(card){
+  document.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const rx=-(e.clientY-cy)/22, ry=(e.clientX-cx)/22;
+    card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+  });
+}
+
+// ── 3D EDU CARD ──
+const eduCard = document.getElementById('eduCard');
+if(eduCard){
+  eduCard.addEventListener('mousemove',e=>{
+    const r=eduCard.getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const rx=-(e.clientY-cy)/30,ry=(e.clientX-cx)/30;
+    eduCard.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(10px)`;
+  });
+  eduCard.addEventListener('mouseleave',()=>{eduCard.style.transform='';});
+}
+
+// ── SCROLL REVEAL ──
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*80);io.unobserve(e.target);}
+  });
+},{threshold:.08,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ── LANGUAGE TOGGLE ──
+let lang='en';
+function setLang(l){
+  lang=l;
+  document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+  document.querySelectorAll('[data-vi]').forEach(el=>{
+    const val = l==='vi'?el.getAttribute('data-vi'):el.getAttribute('data-en');
+    if(val!==null) el.innerHTML=val;
+  });
+}
+setLang('en');
+</script>
+</body>
+</html>
