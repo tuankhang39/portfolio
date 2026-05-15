@@ -133,7 +133,7 @@ section{padding:100px 56px;border-top:1px solid var(--border)}
 .edu-date{font-family:var(--font-mono);font-size:12px;color:var(--acc);letter-spacing:.06em}
 
 /* ── CONTACT ── */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:680px}
 .contact-card{display:flex;gap:16px;align-items:center;padding:24px;border:1px solid var(--border2);border-radius:14px;text-decoration:none;color:inherit;background:var(--s1);transition:all .3s;transform-style:preserve-3d}
 .contact-card:hover{border-color:rgba(0,245,160,.25);background:rgba(0,245,160,.03);transform:translateY(-4px) rotateX(3deg);box-shadow:0 16px 48px rgba(0,0,0,.4)}
 .contact-icon-wrap{width:48px;height:48px;border-radius:12px;background:rgba(0,245,160,.07);border:1px solid rgba(0,245,160,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
@@ -187,6 +187,8 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
   </ul>
 </nav>
 
+<!-- contact moved into hero content -->
+
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg">
@@ -214,6 +216,17 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <a href="https://www.linkedin.com/in/tuankhang-it/" target="_blank" class="btn btn-secondary">
         LinkedIn →
       </a>
+    </div>
+    <div class="contact-grid" style="margin-top:28px">
+      <a href="tel:0976553787" class="contact-card reveal reveal-delay-1">
+        <div><div class="contact-lbl" data-vi="Điện thoại" data-en="Phone">Điện thoại</div><div class="contact-val">0976 553 787</div></div>
+      </a>
+      <a href="mailto:Khangletuan098@gmail.com" class="contact-card reveal reveal-delay-2">
+        <div><div class="contact-lbl">Email</div><div class="contact-val">Khangletuan098@gmail.com</div></div>
+      </a>
+      <div class="contact-card reveal reveal-delay-4" style="cursor:default">
+        <div><div class="contact-lbl" data-vi="Địa điểm" data-en="Location">Địa điểm</div><div class="contact-val" data-vi="TP. Hồ Chí Minh, Việt Nam" data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh, Việt Nam</div></div>
+      </div>
     </div>
   </div>
 
@@ -286,16 +299,25 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
     </div>
 
     <div class="skill-cat-card reveal">
-      <div class="skill-cat-label" data-vi="Phương pháp" data-en="Methodology">Phương pháp</div>
+      <div class="skill-cat-label" data-vi="AI Tools" data-en="AI Tools">AI Tools</div>
       <div class="tech-icons-grid">
-        <span class="tech-tag-pill">Agile / Scrum</span>
-        <span class="tech-tag-pill">REST API</span>
-        <span class="tech-tag-pill">CI / CD</span>
-        <span class="tech-tag-pill">Code Review</span>
-        <span class="tech-tag-pill">TDD</span>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🤖</div><span>ChatGPT</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">💬</div><span>Claude / Claude Code</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🛠️</div><span>Grok</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">📓</div><span>NotebookLM</span></div>
       </div>
     </div>
 
+    <div class="skill-cat-card reveal">
+      <div class="skill-cat-label" data-vi="Phương pháp" data-en="Methodology">Phương pháp</div>
+      <div class="tech-icons-grid">
+        <div class="tech-icon small"><div class="tech-icon-emoji">⚡</div><span>Agile / Scrum</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🔗</div><span>REST API</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🚀</div><span>CI / CD</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🧭</div><span>Code Review</span></div>
+        <div class="tech-icon small"><div class="tech-icon-emoji">🧪</div><span>TDD</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -396,30 +418,7 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="reveal">
-    <div class="sec-label" data-vi="04 / Liên hệ" data-en="04 / Contact">04 / Liên hệ</div>
-    <div class="sec-title"><span data-vi="Kết nối" data-en="Connect">Kết nối</span></div>
-  </div>
-  <div class="contact-grid">
-    <a href="tel:0976553787" class="contact-card reveal reveal-delay-1">
-      <div class="contact-icon-wrap">📱</div>
-      <div><div class="contact-lbl" data-vi="Điện thoại" data-en="Phone">Điện thoại</div><div class="contact-val">0976 553 787</div></div>
-    </a>
-    <a href="mailto:Khangletuan098@gmail.com" class="contact-card reveal reveal-delay-2">
-      <div class="contact-icon-wrap">✉️</div>
-      <div><div class="contact-lbl">Email</div><div class="contact-val">Khangletuan098@gmail.com</div></div>
-    </a>
-    <a href="https://www.linkedin.com/in/tuankhang-it/" target="_blank" class="contact-card reveal reveal-delay-3">
-      <div class="contact-icon-wrap">💼</div>
-      <div><div class="contact-lbl">LinkedIn</div><div class="contact-val">tuankhang-it</div></div>
-    </a>
-    <div class="contact-card reveal reveal-delay-4" style="cursor:default">
-      <div class="contact-icon-wrap">📍</div>
-      <div><div class="contact-lbl" data-vi="Địa điểm" data-en="Location">Địa điểm</div><div class="contact-val" data-vi="TP. Hồ Chí Minh, Việt Nam" data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh, Việt Nam</div></div>
-    </div>
-  </div>
-</section>
+<!-- removed; moved earlier in the document -->
 
 <!-- FOOTER -->
 <footer>
