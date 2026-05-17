@@ -41,6 +41,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .lang-btn{font-family:var(--font-mono);font-size:11px;padding:5px 12px;border-radius:100px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:.05em}
 .lang-btn.active{background:var(--acc);color:#000;font-weight:700}
 
+.nav-hamburger{display:none;background:transparent;border:1px solid transparent;padding:8px;border-radius:10px;color:var(--muted2);cursor:pointer}
+.nav-hamburger svg{display:block}
+
 /* ── HERO ── */
 #hero{min-height:100vh;display:flex;align-items:center;padding:120px 56px 80px;position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
@@ -68,10 +71,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .btn-secondary{background:transparent;border:1px solid var(--border2);color:var(--muted2)}
 .btn-secondary:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
 
-.hero-3d-card{position:absolute;right:56px;top:40%;transform:translateY(-50%);width:300px;z-index:1;opacity:0;animation:fadeUp .8s ease forwards .9s}
-.card-3d{background:linear-gradient(135deg,var(--s2),var(--s3));border:1px solid var(--border2);border-radius:20px;padding:32px;transform-style:preserve-3d;transition:transform .1s ease;cursor:none}
-.card-3d-inner{transform:translateZ(20px)}
-.card-avatar{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:28px;color:#000;margin-bottom:20px}
+.hero-3d-card{position:absolute;right:70px;top:20%;transform:translateY(-50%);width:400px;z-index:1;opacity:0;animation:fadeUp .8s ease forwards .9s}
+.card-3d{background:linear-gradient(180deg,rgba(5,5,8,.5),rgba(5,5,8,.15)),url("./asset/me.png") center/cover no-repeat,var(--s2);border:1px solid var(--border2);border-radius:20px;padding:32px;transform-style:preserve-3d;transition:transform .1s ease;cursor:none;overflow:hidden}
+.card-3d-inner{transform:translateZ(20px);position:relative;z-index:3}
+.card-3d{position:relative}
+.card-3d.glow{z-index:2}
+.card-3d::before{content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent 0%,rgba(0,245,160,0.18) 50%,transparent 100%);mix-blend-mode:screen;transform:translateX(-120%);animation:card-sweep 2.8s linear infinite}
+@keyframes card-sweep{0%{transform:translateX(-120%)}50%{transform:translateX(0%)}100%{transform:translateX(120%)}}
+@keyframes glowPulse{0%{box-shadow:0 0 6px rgba(0,245,160,.18),0 0 18px rgba(0,217,245,.06)}50%{box-shadow:0 0 18px rgba(0,245,160,.32),0 0 40px rgba(0,217,245,.12)}100%{box-shadow:0 0 6px rgba(0,245,160,.18),0 0 18px rgba(0,217,245,.06)}}
+.card-3d.glow{animation:glowPulse 3.6s ease-in-out infinite}
+.card-avatar{width:72px;height:130px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:28px;color:#fff;margin-bottom:20px;overflow:hidden}
 .card-name{font-family:var(--font-display);font-weight:700;font-size:18px;margin-bottom:4px}
 .card-role{font-family:var(--font-mono);font-size:11px;color:var(--acc);letter-spacing:.08em;margin-bottom:20px}
 .card-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -84,7 +93,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 /* ── SECTIONS ── */
 section{padding:100px 56px;border-top:1px solid var(--border)}
 .sec-label{font-family:var(--font-mono);font-size:11px;color:var(--acc);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
-.sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,60px);letter-spacing:-2px;line-height:1;margin-bottom:56px}
+.sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,5vw,60px);letter-spacing:-2px;line-height:1;margin-bottom:56px}
 .sec-title span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
 /* ── SKILLS ── */
@@ -104,6 +113,22 @@ section{padding:100px 56px;border-top:1px solid var(--border)}
 .tech-icon span{font-family:var(--font-mono);font-size:9px;color:var(--muted2);letter-spacing:.03em;white-space:nowrap}
 .tech-tag-pill{font-family:var(--font-mono);font-size:10px;padding:4px 10px;border:1px solid var(--border2);border-radius:100px;color:var(--muted2);background:var(--s2);transition:all .2s}
 .skill-cat-card:hover .tech-tag-pill{border-color:rgba(0,245,160,.15);color:var(--text)}
+
+#about .about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start;max-width:100%;}
+#about .about-copy{display:flex;flex-direction:column;gap:18px;width:100%}
+#about .about-copy p{margin:0;line-height:1.9;max-width:none}
+#about .about-list{display:grid;gap:0;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.08);}
+#about .about-list-row{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:start}
+#about .about-list-row:last-child{border-bottom:none}
+#about .about-list-key{color:var(--acc);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+#about .about-list-value{color:var(--text);line-height:1.8}
+#about .about-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+#about .about-actions .btn{padding:12px 22px}
+@media(max-width:900px){
+  #about .about-grid{grid-template-columns:1fr;gap:24px}
+  #about .about-list-row{grid-template-columns:1fr;gap:10px}
+  #about .about-list-key{white-space:normal}
+}
 
 /* ── EXPERIENCE ── */
 .exp-wrap{position:relative;padding-left:28px}
@@ -158,8 +183,18 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
 @media(max-width:900px){
   nav{padding:16px 24px}
   .nav-links{display:none}
+  .nav-hamburger{display:inline-flex}
+  nav.open{background:rgba(5,5,8,0.92)}
+  nav.open .nav-links{display:flex;flex-direction:column;position:fixed;top:64px;right:16px;background:var(--s2);padding:12px 16px;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);gap:12px;z-index:400}
+  nav.open .nav-links a{color:var(--text);padding:10px 6px}
+  #hero{flex-direction:column;align-items:flex-start;min-height:auto}
   #hero,section{padding:80px 24px}
-  .hero-3d-card{display:none}
+  .hero-3d-card{position:static;right:auto;top:auto;transform:none;width:100%;max-width:420px;margin:32px auto 0;opacity:1;animation:none}
+  .card-3d{padding:24px;min-height:320px}
+  .card-avatar{width:56px;height:56px;font-size:20px;margin-bottom:16px}
+  .card-name{font-size:16px}
+  .card-role{font-size:10px}
+  .card-stat-row{grid-template-columns:repeat(2,1fr);gap:10px}
   .contact-grid{grid-template-columns:1fr}
   footer{flex-direction:column;gap:12px;text-align:center}
 }
@@ -173,11 +208,14 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">LTK.</a>
-  <ul class="nav-links">
+  <button class="nav-hamburger" id="navToggle" aria-label="Open menu">
+    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.75 1.75H19.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M0.75 7H19.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M0.75 12.25H19.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-vi="Về tôi" data-en="About">Về tôi</a></li>
     <li><a href="#skills" data-vi="Kỹ năng" data-en="Skills">Kỹ năng</a></li>
     <li><a href="#experience" data-vi="Kinh nghiệm" data-en="Experience">Kinh nghiệm</a></li>
     <li><a href="#education" data-vi="Học vấn" data-en="Education">Học vấn</a></li>
-    <li><a href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a></li>
     <li>
       <div class="lang-toggle">
         <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
@@ -206,8 +244,8 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <span class="line2">Khang.</span>
     </h1>
     <p class="hero-sub">
-      <span data-vi="Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng phát triển thành Technical Leader, kết hợp engineering vững chắc với AI &amp; Data." 
-            data-en="Fullstack Developer · 4 years building &amp; shipping modern web applications. Aiming to grow into a Technical Leader, bridging solid engineering with AI &amp; Data.">Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng phát triển thành Technical Leader, kết hợp engineering vững chắc với AI &amp; Data.</span>
+      <span data-vi="Tôi không phải là Tiktoker, Tôi là một Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng ngày càng cải thiện bản thân, học hỏi và tiếp thu nhiều công nghệ mới." 
+            data-en="I am not a Tiktoker, I am a Fullstack Developer · 4 years building &amp; shipping modern web applications. Focused on continuous self-improvement, learning, and adopting new technologies.">Fullstack Developer · 4 năm kinh nghiệm xây dựng &amp; triển khai ứng dụng web hiện đại. Định hướng ngày càng cải thiện bản thân, học hỏi và tiếp thu nhiều công nghệ mới.</span>
     </p>
     <div class="hero-btns">
       <a href="mailto:Khangletuan098@gmail.com" class="btn btn-primary">
@@ -216,24 +254,17 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <a href="https://www.linkedin.com/in/tuankhang-it/" target="_blank" class="btn btn-secondary">
         LinkedIn →
       </a>
-    </div>
-    <div class="contact-grid" style="margin-top:28px">
-      <a href="tel:0976553787" class="contact-card reveal reveal-delay-1">
-        <div><div class="contact-lbl" data-vi="Điện thoại" data-en="Phone">Điện thoại</div><div class="contact-val">0976 553 787</div></div>
+      <a href="./asset/TuanKhangCVFS.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <span data-vi="Xem CV" data-en="View my CV">Xem CV của tôi</span>
       </a>
-      <a href="mailto:Khangletuan098@gmail.com" class="contact-card reveal reveal-delay-2">
-        <div><div class="contact-lbl">Email</div><div class="contact-val">Khangletuan098@gmail.com</div></div>
-      </a>
-      <div class="contact-card reveal reveal-delay-4" style="cursor:default">
-        <div><div class="contact-lbl" data-vi="Địa điểm" data-en="Location">Địa điểm</div><div class="contact-val" data-vi="TP. Hồ Chí Minh, Việt Nam" data-en="Ho Chi Minh City, Vietnam">TP. Hồ Chí Minh, Việt Nam</div></div>
-      </div>
     </div>
+    <!-- contact removed per request -->
   </div>
 
   <div class="hero-3d-card">
-    <div class="card-3d" id="hero3d">
+    <div class="card-3d glow" id="hero3d">
       <div class="card-3d-inner">
-        <div class="card-avatar">LK</div>
+        <div class="card-avatar"></div>
         <div class="card-name">Lê Tuấn Khang</div>
         <div class="card-role">FULLSTACK DEVELOPER</div>
         <div class="card-stat-row">
@@ -248,6 +279,49 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
 </section>
 
 <!-- SKILLS -->
+<section id="about">
+  <div class="reveal">
+    <div class="sec-label" data-vi="00 / Về tôi" data-en="00 / About">00 / Về tôi</div>
+    <div class="sec-title"><span data-vi="Giới thiệu" data-en="About me">Giới thiệu</span></div>
+  </div>
+
+  <div class="reveal about-grid">
+    <div class="about-copy">
+      <p class="hero-sub about-text">
+        <span data-vi="Xin chào, tôi là Khang. Tôi là một developer với gần bốn năm kinh nghiệm fullstack. Tôi thường làm việc với Node.js, Python, React và các framework backend như NestJS và FastAPI." data-en="Hello, my name is Khang. I’m a software developer with about four years of experience in full-stack development. I mainly work with Node.js, Python, React, and backend frameworks like NestJS and FastAPI.">Xin chào, tôi là Khang. Tôi là một developer với gần ba năm kinh nghiệm fullstack. Tôi thường làm việc với Node.js, Python, React và các framework backend như NestJS và FastAPI.</span>
+      </p>
+      <p class="hero-sub about-text">
+        <span data-vi="Trong các dự án trước, tôi phụ trách xây dựng RESTful API, thiết kế logic backend, tối ưu hiệu năng và phối hợp chặt chẽ với team frontend." data-en="In my previous projects, I was responsible for building RESTful APIs, designing backend logic, optimizing performance, and working closely with frontend teams.">Trong các dự án trước, tôi phụ trách xây dựng RESTful API, thiết kế logic backend, tối ưu hiệu năng và phối hợp chặt chẽ với team frontend.</span>
+      </p>
+      <p class="hero-sub about-text">
+        <span data-vi="Tôi có kinh nghiệm làm việc trên các dự án outsourcing lớn với khách hàng quốc tế, tham gia review code và hỗ trợ quá trình deploy." data-en="I have experience working on large outsourcing projects with international clients, participating in code reviews, and supporting deployment processes.">Tôi có kinh nghiệm làm việc trên các dự án outsourcing lớn với khách hàng quốc tế, tham gia review code và hỗ trợ quá trình deploy.</span>
+      </p>
+      <p class="hero-sub about-text">
+        <span data-vi="Tôi thích học công nghệ mới, cải thiện kỹ năng giải quyết vấn đề và viết mã sạch, dễ bảo trì. Hiện tại tôi đang tìm cơ hội mới để tiếp tục phát triển và đóng góp giá trị cho đội ngũ." data-en="I enjoy learning new technologies, improving my problem-solving skills, and writing clean, maintainable code. At the moment, I’m looking for a new opportunity where I can continue to grow as a developer and contribute more value to the team.">Tôi thích học công nghệ mới, cải thiện kỹ năng giải quyết vấn đề và viết mã sạch, dễ bảo trì. Hiện tại tôi đang tìm cơ hội mới để tiếp tục phát triển và đóng góp giá trị cho đội ngũ.</span>
+      </p>
+    </div>
+    <div>
+      <div class="about-list">
+        <div class="about-list-row">
+          <div class="about-list-key" data-vi="Điểm mạnh:" data-en="Strengths:">Điểm mạnh:</div>
+          <div class="about-list-value" data-vi="Tiếp thu nhanh, giải quyết vấn đề, tối ưu hiệu năng, làm việc nhóm, code dễ bảo trì" data-en="Fast learning, problem solving, performance optimization, teamwork, maintainable code">Tiếp thu nhanh, giải quyết vấn đề, tối ưu hiệu năng, làm việc nhóm, code dễ bảo trì</div>
+        </div>
+        <div class="about-list-row">
+          <div class="about-list-key" data-vi="Kinh nghiệm nổi bật:" data-en="Highlight experience:">Kinh nghiệm nổi bật:</div>
+          <div class="about-list-value" data-vi="Dự án quản lý lực lượng lao động và nền tảng doanh nghiệp với logic nghiệp vụ phức tạp và dữ liệu lớn." data-en="Workforce management and business platform projects with complex business logic and large datasets.">Dự án quản lý lực lượng lao động và nền tảng doanh nghiệp với logic nghiệp vụ phức tạp và dữ liệu lớn.</div>
+        </div>
+        <div class="about-list-row">
+          <div class="about-list-key" data-vi="Bài toán khó:" data-en="Challenging project:">Bài toán khó:</div>
+          <div class="about-list-value" data-vi="Xây dựng tính năng multi-skill cho hệ thống call center khi logic chưa rõ. Tôi đã nghiên cứu domain, đề xuất giải pháp mới và trình diễn thành công cho khách hàng." data-en="Building a multi-skill feature for a call center system when the logic was unclear. I researched the domain, proposed a new solution, and successfully demonstrated it to the customer.">Xây dựng tính năng multi-skill cho hệ thống call center khi logic chưa rõ. Tôi đã nghiên cứu domain, đề xuất giải pháp mới và trình diễn thành công cho khách hàng.</div>
+        </div>
+        <div class="about-list-row">
+          <div class="about-list-key" data-vi="Triển khai sản xuất:" data-en="Production experience:">Triển khai sản xuất:</div>
+          <div class="about-list-value" data-vi="Tối ưu truy vấn cơ sở dữ liệu chậm, thêm indexing và caching để khôi phục hiệu năng sau sự cố production." data-en="Optimized a slow database query, added indexing and caching to restore performance after a production issue.">Tối ưu truy vấn cơ sở dữ liệu chậm, thêm indexing và caching để khôi phục hiệu năng sau sự cố production.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="skills">
   <div class="reveal">
     <div class="sec-label" data-vi="01 / Kỹ năng" data-en="01 / Skills">01 / Kỹ năng</div>
@@ -274,6 +348,8 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="Redux"/><span>Redux</span></div>
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind"/><span>Tailwind</span></div>
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" alt="MUI"/><span>MUI</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"/><span>GraphQL</span></div>
+        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" alt="Jest"/><span>Jest</span></div>
       </div>
     </div>
 
@@ -293,8 +369,6 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS"/><span>AWS</span></div>
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure"/><span>Azure</span></div>
         <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="filter:invert(1) brightness(.85)"/><span>GitHub</span></div>
-        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"/><span>GraphQL</span></div>
-        <div class="tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" alt="Jest"/><span>Jest</span></div>
       </div>
     </div>
 
@@ -340,13 +414,14 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <ul class="exp-ul">
         <li><span data-vi="Phối hợp với khách hàng phân tích yêu cầu, lên kế hoạch và triển khai giải pháp tùy chỉnh." data-en="Collaborated with clients to gather requirements, plan projects, and deliver tailored solutions.">Phối hợp với khách hàng phân tích yêu cầu, lên kế hoạch và triển khai giải pháp tùy chỉnh.</span></li>
         <li><span data-vi="Xây dựng mô phỏng toàn bộ luồng call center: tiếp nhận, định tuyến, phản hồi agent, ghi log để dự báo vận hành." data-en="Built a call center workflow simulation covering intake, routing, agent responses, and data logging to forecast trends.">Xây dựng mô phỏng toàn bộ luồng call center: tiếp nhận, định tuyến, phản hồi agent, ghi log để dự báo vận hành.</span></li>
-        <li><span data-vi="Phát triển UI với React.js, Redux và Material UI cho responsive design tối ưu." data-en="Developed UIs with React.js, integrating Redux for state management and Material UI for responsive design.">Phát triển UI với React.js, Redux và Material UI cho responsive design tối ưu.</span></li>
-        <li><span data-vi="Thiết kế và tối ưu RESTful APIs, hiệu năng database với NestJS trong team 5 developers." data-en="Designed and optimized RESTful APIs and database performance using NestJS in a team of 5.">Thiết kế và tối ưu RESTful APIs, hiệu năng database với NestJS trong team 5 developers.</span></li>
-        <li><span data-vi="Tham gia Docker &amp; CI/CD pipelines để duy trì quy trình deploy nhất quán giữa các môi trường." data-en="Collaborated on Docker and CI/CD pipelines to maintain consistent deployment across environments.">Tham gia Docker &amp; CI/CD pipelines để duy trì quy trình deploy nhất quán giữa các môi trường.</span></li>
+        <li><span data-vi="Phát triển UI với React.js, tích hợp Redux và Material UI để đảm bảo giao diện responsive và dễ sử dụng." data-en="Developed and optimized user interfaces with React.js, integrating Redux and Material UI for responsive, easy-to-use screens.">Phát triển UI với React.js, tích hợp Redux và Material UI để đảm bảo giao diện responsive và dễ sử dụng.</span></li>
+        <li><span data-vi="Thiết kế và tối ưu RESTful APIs cùng hiệu năng database với NestJS, đảm bảo backend ổn định và dễ mở rộng." data-en="Designed and optimized RESTful APIs and database performance using NestJS, ensuring a stable and scalable backend.">Thiết kế và tối ưu RESTful APIs cùng hiệu năng database với NestJS, đảm bảo backend ổn định và dễ mở rộng.</span></li>
+        <li><span data-vi="Tham gia review code, viết test và phối hợp Docker + CI/CD để duy trì deploy nhất quán giữa các môi trường." data-en="Participated in code reviews, test coverage, and Docker + CI/CD collaboration to keep deployment consistent across environments.">Tham gia review code, viết test và phối hợp Docker + CI/CD để duy trì deploy nhất quán giữa các môi trường.</span></li>
       </ul>
       <div class="exp-tech-row">
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg"/>Redux</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg"/>Material UI</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg"/>NestJS</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"/>FastAPI</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"/>AWS</span>
@@ -363,15 +438,18 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <div class="exp-h">Fullstack Developer</div>
       <div class="exp-proj">24R-HUMANA — Information Marketplace</div>
       <ul class="exp-ul">
-        <li><span data-vi="Xây dựng RESTful APIs, database và UI mượt mà, hiệu quả cùng đội nhóm." data-en="Built RESTful APIs, databases, and user-friendly UIs with the team.">Xây dựng RESTful APIs, database và UI mượt mà, hiệu quả cùng đội nhóm.</span></li>
-        <li><span data-vi="Tích hợp Azure Active Directory OAuth2.0 cho xác thực bảo mật và SSO trên các services." data-en="Integrated Azure AD OAuth2.0 for secure authentication and SSO across services.">Tích hợp Azure Active Directory OAuth2.0 cho xác thực bảo mật và SSO trên các services.</span></li>
-        <li><span data-vi="Tái cấu trúc frontend codebase, tách common components giảm code trùng lặp, tăng khả năng bảo trì." data-en="Refactored frontend codebase into reusable components, reducing duplication and improving maintainability.">Tái cấu trúc frontend codebase, tách common components giảm code trùng lặp, tăng khả năng bảo trì.</span></li>
+        <li><span data-vi="Xây dựng API, database và UI mượt mà, đảm bảo ứng dụng vận hành hiệu quả trong môi trường doanh nghiệp." data-en="Built APIs, databases, and polished UIs to ensure the application ran smoothly in an enterprise environment.">Xây dựng API, database và UI mượt mà, đảm bảo ứng dụng vận hành hiệu quả trong môi trường doanh nghiệp.</span></li>
+        <li><span data-vi="Tích hợp Azure AD OAuth2.0 giúp xác thực bảo mật và SSO trên nhiều dịch vụ nội bộ." data-en="Integrated Azure AD OAuth2.0 for secure authentication and SSO across internal services.">Tích hợp Azure AD OAuth2.0 giúp xác thực bảo mật và SSO trên nhiều dịch vụ nội bộ.</span></li>
+        <li><span data-vi="Tái cấu trúc frontend bằng cách gom các component chung, giảm trùng lặp và tăng khả năng bảo trì." data-en="Refactored the frontend by consolidating shared components, reducing duplication and improving maintainability.">Tái cấu trúc frontend bằng cách gom các component chung, giảm trùng lặp và tăng khả năng bảo trì.</span></li>
+        <li><span data-vi="Hợp nhất công nghệ React.js, Redux, Material UI và Tailwind để tạo ra giao diện trực quan, linh hoạt." data-en="Combined React.js, Redux, Material UI, and Tailwind to deliver a flexible and user-friendly interface.">Hợp nhất công nghệ React.js, Redux, Material UI và Tailwind để tạo ra giao diện trực quan, linh hoạt.</span></li>
       </ul>
       <div class="exp-tech-row">
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg"/>Redux</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg"/>Material UI</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"/>Tailwind</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>Node.js</span>
-        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg"/>Azure AD</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"/>Azure</span>
       </div>
     </div>
 
@@ -383,12 +461,15 @@ footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;justify
       <div class="exp-h">Fullstack Developer</div>
       <div class="exp-proj">DYNAGILITY — Engine 42</div>
       <ul class="exp-ul">
-        <li><span data-vi="Phát triển và tối ưu GraphQL APIs với NestJS cho data querying và processing hiệu quả." data-en="Developed and optimized GraphQL APIs with NestJS for efficient data querying and processing.">Phát triển và tối ưu GraphQL APIs với NestJS cho data querying và processing hiệu quả.</span></li>
-        <li><span data-vi="Xây dựng UI tương tác với React.js và trực quan hóa dataset phức tạp bằng Plotly." data-en="Built interactive UIs with React.js and visualized complex datasets using Plotly.">Xây dựng UI tương tác với React.js và trực quan hóa dataset phức tạp bằng Plotly.</span></li>
-        <li><span data-vi="Tích hợp AWS data sources vào backend pipeline để hỗ trợ real-time data visualization." data-en="Integrated AWS data sources into the backend pipeline for real-time data visualization.">Tích hợp AWS data sources vào backend pipeline để hỗ trợ real-time data visualization.</span></li>
+        <li><span data-vi="Phát triển và tối ưu GraphQL API với NestJS để truy vấn dữ liệu nhanh và hiệu quả." data-en="Developed and optimized GraphQL APIs with NestJS for fast, efficient data querying.">Phát triển và tối ưu GraphQL API với NestJS để truy vấn dữ liệu nhanh và hiệu quả.</span></li>
+        <li><span data-vi="Xây dựng giao diện tương tác bằng React.js và trực quan hóa dữ liệu phức tạp bằng Plotly." data-en="Built interactive interfaces with React.js and visualized complex datasets using Plotly.">Xây dựng giao diện tương tác bằng React.js và trực quan hóa dữ liệu phức tạp bằng Plotly.</span></li>
+        <li><span data-vi="Kết nối nguồn dữ liệu AWS vào backend pipeline để hỗ trợ visualization real-time và báo cáo kịp thời." data-en="Integrated AWS data sources into the backend pipeline to support real-time visualization and reporting.">Kết nối nguồn dữ liệu AWS vào backend pipeline để hỗ trợ visualization real-time và báo cáo kịp thời.</span></li>
+        <li><span data-vi="Đảm bảo tính mở rộng và ổn định của hệ thống bằng cách sử dụng React.js, Redux, Material UI và PostgreSQL." data-en="Ensured system scalability and stability using React.js, Redux, Material UI, and PostgreSQL.">Đảm bảo tính mở rộng và ổn định của hệ thống bằng cách sử dụng React.js, Redux, Material UI và PostgreSQL.</span></li>
       </ul>
       <div class="exp-tech-row">
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>React.js</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg"/>Redux</span>
+        <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg"/>Material UI</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg"/>NestJS</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg"/>GraphQL</span>
         <span class="exp-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"/>AWS</span>
@@ -447,27 +528,26 @@ document.querySelectorAll('a,button,.tech-icon,.contact-card,.skill-cat-card').f
   el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';trail.style.transform='scale(1)'});
 });
 
-// ── 3D HERO CARD ──
+// ── HERO CARD (glow) ──
+// Removed mouse-follow 3D rotation; using CSS glow animation instead.
 const card = document.getElementById('hero3d');
-if(card){
-  document.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    const cx=r.left+r.width/2, cy=r.top+r.height/2;
-    const rx=-(e.clientY-cy)/22, ry=(e.clientX-cx)/22;
-    card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
-  });
+if (card) {
+  // ensure no inline transform remains
+  card.style.transform = '';
+  // keep the `glow` class on the element (set in HTML)
+  card.classList.add('glow');
 }
 
 // ── 3D EDU CARD ──
 const eduCard = document.getElementById('eduCard');
-if(eduCard){
-  eduCard.addEventListener('mousemove',e=>{
-    const r=eduCard.getBoundingClientRect();
-    const cx=r.left+r.width/2,cy=r.top+r.height/2;
-    const rx=-(e.clientY-cy)/30,ry=(e.clientX-cx)/30;
-    eduCard.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(10px)`;
+if (eduCard && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  eduCard.addEventListener('mousemove', e => {
+    const r = eduCard.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const rx = -(e.clientY - cy) / 30, ry = (e.clientX - cx) / 30;
+    eduCard.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(10px)`;
   });
-  eduCard.addEventListener('mouseleave',()=>{eduCard.style.transform='';});
+  eduCard.addEventListener('mouseleave', () => { eduCard.style.transform = ''; });
 }
 
 // ── SCROLL REVEAL ──
@@ -477,6 +557,26 @@ const io=new IntersectionObserver(entries=>{
   });
 },{threshold:.08,rootMargin:'0px 0px -50px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Mobile nav toggle
+const nav = document.querySelector('nav');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+if(navToggle){
+  navToggle.addEventListener('click', ()=>{
+    nav.classList.toggle('open');
+    const opened = nav.classList.contains('open');
+    navToggle.setAttribute('aria-label', opened? 'Close menu':'Open menu');
+  });
+  // close menu when a link is clicked (mobile)
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{nav.classList.remove('open')}));
+  // close on outside click
+  document.addEventListener('click', e=>{
+    if(nav.classList.contains('open') && !nav.contains(e.target) && e.target!==navToggle){
+      nav.classList.remove('open');
+    }
+  });
+}
 
 // ── LANGUAGE TOGGLE ──
 let lang='en';
