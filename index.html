@@ -3,8 +3,20 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Lê Tuấn Khang — Fullstack Developer</title>
-<meta name="description" content="Lê Tuấn Khang — Fullstack Developer. React, NestJS, FastAPI, PostgreSQL."/>
+<title>Lê Tuấn Khang - Fullstack Developer</title>
+<meta name="description" content="Lê Tuấn Khang - Fullstack Developer (4+ yrs). React, NestJS, FastAPI, Go, PostgreSQL, Kafka. Builds enterprise systems by day, a Chinese-learning app and a cat game by night."/>
+<link rel="canonical" href="https://tuankhang39.github.io/portfolio/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://tuankhang39.github.io/portfolio/"/>
+<meta property="og:title" content="Lê Tuấn Khang - Fullstack Developer"/>
+<meta property="og:description" content="Lê Tuấn Khang - Fullstack Developer (4+ yrs). React, NestJS, FastAPI, Go, PostgreSQL, Kafka. Builds enterprise systems by day, a Chinese-learning app and a cat game by night."/>
+<meta property="og:image" content="https://tuankhang39.github.io/portfolio/asset/og.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://tuankhang39.github.io/portfolio/asset/og.jpg"/>
+<meta name="theme-color" content="#0b0b0b"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-weight='700' font-size='13' fill='%23fff' text-anchor='middle'%3ELTK%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
@@ -89,11 +101,12 @@ nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px soli
 .term .s{color:#bdbdbd}
 
 /* stat strip */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink);background:var(--paper)}
-.stat{padding:22px var(--pad);border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat-n{font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
-.stat .label{margin-top:8px}
+.stats{border-bottom:1px solid var(--ink);background:var(--paper)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line)}
+.stat{position:relative;padding:26px 28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:132px}
+.stat-i{position:absolute;top:14px;right:16px;font:500 11px var(--mono);color:var(--mute2)}
+.stat-n{font-size:clamp(36px,4vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stat .label{padding-top:10px;border-top:1px dashed var(--line2)}
 
 /* ── SECTIONS ── */
 section{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--ink)}
@@ -123,10 +136,10 @@ section{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--ink)}
 .cell-h b{color:var(--ink);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line2);font:500 13px var(--mono);transition:background .15s,color .15s,border-color .15s}
-.chip img{width:16px;height:16px}
+.chip img,.chip svg{width:16px;height:16px;flex-shrink:0}
 .chip:hover{border-color:var(--ink);background:var(--bg);transform:translateY(-1px)}
 
-/* work — commit log */
+/* work - commit log */
 .log{position:relative;border-left:1px solid var(--ink);margin-left:6px}
 .commit{position:relative;padding:0 0 clamp(36px,5vw,56px) clamp(24px,4vw,44px)}
 .commit:last-child{padding-bottom:0}
@@ -177,6 +190,11 @@ section{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--ink)}
 .go{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);border:1px solid var(--ink);padding:7px 12px;flex-shrink:0;background:var(--ink);color:#fff}
 .go:hover{background:var(--paper);color:var(--ink)}
 .wip{font:500 12px var(--mono);border:1px dashed var(--ink);padding:6px 10px;flex-shrink:0}
+.pmeta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2)}
+.pmeta>div{padding:10px 12px;border-right:1px solid var(--line2)}
+.pmeta>div:last-child{border-right:0}
+.pmeta b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pmeta .label{font-size:11px}
 
 /* education */
 .edu{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);align-items:center;border:1px solid var(--ink);background:var(--paper);padding:clamp(20px,3vw,32px)}
@@ -203,6 +221,25 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
 .foot .r{margin-left:auto}
 .foot a:hover{color:#fff}
 
+/* mini terminal */
+.tbtn{background:var(--ink);color:#fff;border:1px solid var(--ink);font:500 12px var(--mono);padding:5px 9px;cursor:pointer;margin-left:8px}
+.tbtn:hover{background:var(--paper);color:var(--ink)}
+.tbtn kbd{font:inherit;opacity:.6;margin-left:6px}
+#tx{position:fixed;inset:0;z-index:100;background:rgba(11,11,11,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#tx.open{display:flex}
+#tx .term{width:min(760px,100%);height:min(480px,80vh);display:flex;flex-direction:column}
+#tx .term-head button{margin-left:auto;background:none;border:0;color:var(--term-mute);font:inherit;cursor:pointer}
+#tx .term-head button:hover{color:#fff}
+#txOut{flex:1;overflow-y:auto;padding:14px 16px;white-space:pre-wrap;word-break:break-word}
+#txOut a{text-decoration:underline}
+#txOut .u{color:#fff}
+#txOut .e{color:#ff8f8f}
+.tx-in{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--term-line)}
+.tx-in span{color:var(--term-mute)}
+.tx-in input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:#fff}
+.cat-run{position:fixed;bottom:12px;left:-80px;z-index:120;font-size:42px;pointer-events:none;animation:catrun 4s linear forwards}
+@keyframes catrun{to{left:calc(100vw + 80px)}}
+
 /* reveal (cheap) */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 .rv.on{opacity:1;transform:none}
@@ -221,9 +258,9 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
   nav.open .nav-links{display:flex}
   .nav-links a{font-size:15px;padding:12px 4px;border-bottom:1px solid var(--line)}
   .lang{margin:12px 0 0;align-self:flex-start}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:0}
+  .stats-in{grid-template-columns:1fr 1fr}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat{padding:20px 18px 18px;min-height:0}
   .stack{grid-template-columns:1fr}
   .photo{grid-template-columns:110px 1fr}
   .kv-row{grid-template-columns:1fr}
@@ -231,6 +268,9 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
   .edu{grid-template-columns:1fr}
   .links{grid-template-columns:1fr}
   .foot .r{margin-left:0}
+  .pmeta{grid-template-columns:1fr 1fr}
+  .pmeta>div:nth-child(2){border-right:0}
+  .pmeta>div:nth-child(-n+2){border-bottom:1px solid var(--line2)}
 }
 </style>
 </head>
@@ -247,6 +287,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
       <li><a href="#work" data-vi="./kinh-nghiem" data-en="./work">./work</a></li>
       <li><a href="#projects" data-vi="./du-an" data-en="./projects">./projects</a></li>
       <li><a href="#contact" data-vi="./lien-he" data-en="./contact">./contact</a></li>
+      <li><button class="tbtn" id="txBtn" aria-label="Open terminal">&gt;_<kbd>/</kbd></button></li>
       <li>
         <div class="lang">
           <button id="btn-vi" onclick="setLang('vi')">VI</button>
@@ -273,9 +314,9 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
         <span>Fullstack Developer</span><span>4+ yrs</span><span>HCMC · VN</span>
       </div>
       <p class="lead"
-         data-vi="Không phải TikToker — tôi là <b>Fullstack Developer</b> với <b>4 năm</b> biến yêu cầu mơ hồ thành sản phẩm <span class=&quot;hl&quot;>chạy thật</span>, từ API đến từng pixel."
-         data-en="Not a TikToker — I'm a <b>Fullstack Developer</b> with <b>4 years</b> of turning fuzzy requirements into software that <span class=&quot;hl&quot;>actually ships</span>, from the API down to the pixel.">
-        Not a TikToker — I'm a <b>Fullstack Developer</b> with <b>4 years</b> of turning fuzzy requirements into software that <span class="hl">actually ships</span>, from the API down to the pixel.
+         data-vi="Không phải TikToker - tôi là <b>Fullstack Developer</b> với <b>4 năm</b> biến yêu cầu mơ hồ thành sản phẩm <span class=&quot;hl&quot;>chạy thật</span>, từ API đến từng pixel."
+         data-en="Not a TikToker - I'm a <b>Fullstack Developer</b> with <b>4 years</b> of turning fuzzy requirements into software that <span class=&quot;hl&quot;>actually ships</span>, from the API down to the pixel.">
+        Not a TikToker - I'm a <b>Fullstack Developer</b> with <b>4 years</b> of turning fuzzy requirements into software that <span class="hl">actually ships</span>, from the API down to the pixel.
       </p>
       <div class="ctas">
         <a href="mailto:Khangletuan098@gmail.com" class="btn btn-solid"><span data-vi="Liên hệ ngay" data-en="Get in touch">Get in touch</span> →</a>
@@ -287,7 +328,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
     <div class="hero-side">
       <div class="frame">
         <div class="photo">
-          <img src="./asset/me.png" alt="Lê Tuấn Khang" width="150" height="200"/>
+          <img src="./asset/me.webp" alt="Lê Tuấn Khang" width="150" height="200"/>
           <div class="photo-meta">
             <div>
               <div>ID ........ <b>LTK-0098</b></div>
@@ -305,8 +346,8 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
       <div class="term">
         <div class="term-head"><i></i><i></i><i></i><span>khang.ts</span></div>
         <div class="term-body"><span class="k">const</span> khang = {
-  stack:   [<span class="s">"React"</span>, <span class="s">"NestJS"</span>, <span class="s">"FastAPI"</span>],
-  db:      <span class="s">"PostgreSQL"</span>,
+  stack:   [<span class="s">"React"</span>, <span class="s">"NestJS"</span>, <span class="s">"FastAPI"</span>, <span class="s">"Go"</span>],
+  data:    [<span class="s">"PostgreSQL"</span>, <span class="s">"Kafka"</span>],
   infra:   [<span class="s">"Docker"</span>, <span class="s">"AWS"</span>, <span class="s">"Azure"</span>],
   coffee:  <span class="k">Infinity</span>,
 };
@@ -316,10 +357,12 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="stat-n">4+</div><div class="label" data-vi="năm kinh nghiệm" data-en="years_experience">years_experience</div></div>
-    <div class="stat"><div class="stat-n">3</div><div class="label" data-vi="công ty" data-en="companies">companies</div></div>
-    <div class="stat"><div class="stat-n">2</div><div class="label" data-vi="sản phẩm cá nhân" data-en="side_products">side_products</div></div>
-    <div class="stat"><div class="stat-n">20+</div><div class="label" data-vi="công nghệ" data-en="technologies">technologies</div></div>
+    <div class="wrap"><div class="stats-in">
+      <div class="stat"><span class="stat-i">/01</span><div class="stat-n">4+</div><div class="label" data-vi="năm kinh nghiệm" data-en="years_experience">years_experience</div></div>
+      <div class="stat"><span class="stat-i">/02</span><div class="stat-n">3</div><div class="label" data-vi="công ty" data-en="companies">companies</div></div>
+      <div class="stat"><span class="stat-i">/03</span><div class="stat-n">2</div><div class="label" data-vi="sản phẩm cá nhân" data-en="side_products">side_products</div></div>
+      <div class="stat"><span class="stat-i">/04</span><div class="stat-n">20+</div><div class="label" data-vi="công nghệ" data-en="technologies">technologies</div></div>
+    </div></div>
   </div>
 </header>
 
@@ -332,25 +375,27 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
     <div class="about">
       <div class="rv">
         <p class="about-statement"
-           data-vi="Tôi xây hệ thống doanh nghiệp cho khách hàng quốc tế — <span class=&quot;dim&quot;>call center, quản lý nhân sự, marketplace dữ liệu</span> — và dành buổi tối để làm sản phẩm của riêng mình."
-           data-en="I build enterprise systems for international clients — <span class=&quot;dim&quot;>call centers, workforce management, data marketplaces</span> — and spend my evenings shipping products of my own.">
-          I build enterprise systems for international clients — <span class="dim">call centers, workforce management, data marketplaces</span> — and spend my evenings shipping products of my own.
-        </p>
+           data-vi="Ban ngày tôi xây hệ thống cho doanh nghiệp - <span class=&quot;dim&quot;>call center, bệnh viện, cả những cụm GPU ngốn điện</span>. Ban đêm tôi làm app học tiếng Trung và game nuôi mèo. Còn ngủ thì… vẫn nằm trong backlog."
+           data-en="By day I build systems for businesses - <span class=&quot;dim&quot;>call centers, hospitals, power-hungry GPU clusters</span>. By night I ship a Chinese-learning app and a cat-raising game. Sleep is still in the backlog.">By day I build systems for businesses - <span class="dim">call centers, hospitals, power-hungry GPU clusters</span>. By night I ship a Chinese-learning app and a cat-raising game. Sleep is still in the backlog.</p>
         <div class="about-body">
-          <p data-vi="Xin chào, tôi là Khang. Gần bốn năm qua tôi làm fullstack với Node.js, Python và React, chủ yếu trên NestJS và FastAPI ở phía backend."
-             data-en="Hi, I'm Khang. For almost four years I've worked across the stack with Node.js, Python and React — mostly NestJS and FastAPI on the backend.">Hi, I'm Khang. For almost four years I've worked across the stack with Node.js, Python and React — mostly NestJS and FastAPI on the backend.</p>
-          <p data-vi="Tôi thiết kế REST/GraphQL API, viết logic nghiệp vụ phức tạp, tối ưu database và làm việc sát với team frontend lẫn khách hàng để chốt yêu cầu."
-             data-en="I design REST and GraphQL APIs, untangle heavy business logic, tune databases, and work closely with frontend teams and clients to pin down what actually needs building.">I design REST and GraphQL APIs, untangle heavy business logic, tune databases, and work closely with frontend teams and clients to pin down what actually needs building.</p>
-          <p data-vi="Tôi thích học cái mới và viết code dễ bảo trì — hiện vừa làm tại Oceannet Software, vừa học thạc sĩ để đào sâu nền tảng."
-             data-en="I love picking up new tools and writing code the next person can maintain — currently shipping at Oceannet Software while working on my Master's degree.">I love picking up new tools and writing code the next person can maintain — currently shipping at Oceannet Software while working on my Master's degree.</p>
+          <p data-vi="Xin chào, tôi là Khang. Gần bốn năm làm fullstack với Node.js, Python, Go và React - đủ lâu để biết “máy em chạy được mà” chưa phải là kế hoạch release."
+           data-en="Hi, I’m Khang. Almost four years across the stack with Node.js, Python, Go and React - long enough to know “works on my machine” isn’t a release plan.">Hi, I’m Khang. Almost four years across the stack with Node.js, Python, Go and React - long enough to know “works on my machine” isn’t a release plan.</p>
+          <p data-vi="Tôi thiết kế API, gỡ những đoạn logic nghiệp vụ rối như dây tai nghe, tối ưu database, và ngồi cùng khách hàng để dịch “làm giống cái kia nhưng khác khác” thành yêu cầu rõ ràng."
+           data-en="I design APIs, untangle business logic knotted like old earphones, tune databases, and sit with clients to translate “like that one, but kind of different” into an actual spec.">I design APIs, untangle business logic knotted like old earphones, tune databases, and sit with clients to translate “like that one, but kind of different” into an actual spec.</p>
+          <p data-vi="Hiện tôi làm tại Oceannet Software và đang học thạc sĩ. Tôi cố viết code dễ bảo trì - coi như lời xin lỗi gửi trước cho người đọc nó sau này (thường là chính tôi)."
+           data-en="Currently shipping at Oceannet Software while working on my Master’s. I try to write maintainable code - an advance apology to whoever reads it next (usually me).">Currently shipping at Oceannet Software while working on my Master’s. I try to write maintainable code - an advance apology to whoever reads it next (usually me).</p>
         </div>
       </div>
 
       <div class="kv rv">
-        <div class="kv-head"><span>profile.yml</span><span>3 keys</span></div>
-        <div class="kv-row"><span class="label" data-vi="điểm_mạnh:" data-en="strengths:">strengths:</span><span data-vi="Tiếp thu nhanh, giải quyết vấn đề, tối ưu hiệu năng, làm việc nhóm." data-en="Fast learner, problem solver, performance tuning, team player.">Fast learner, problem solver, performance tuning, team player.</span></div>
-        <div class="kv-row"><span class="label" data-vi="bài_toán_khó:" data-en="hardest_problem:">hardest_problem:</span><span data-vi="Tính năng multi-skill cho call center khi chưa ai rõ logic — tự nghiên cứu domain, đề xuất giải pháp và demo thành công cho khách." data-en="A multi-skill routing feature for a call center nobody had fully specced — researched the domain, proposed the design, and demoed it successfully to the client.">A multi-skill routing feature for a call center nobody had fully specced — researched the domain, proposed the design, and demoed it successfully to the client.</span></div>
-        <div class="kv-row"><span class="label" data-vi="production:" data-en="production:">production:</span><span data-vi="Cứu một truy vấn chậm bằng indexing + caching, khôi phục hiệu năng sau sự cố." data-en="Rescued a slow query with indexing and caching to restore performance after an incident.">Rescued a slow query with indexing and caching to restore performance after an incident.</span></div>
+        <div class="kv-head"><span>profile.yml</span><span>4 keys</span></div>
+        <div class="kv-row"><span class="label" data-vi="điểm_mạnh:" data-en="strengths:">strengths:</span><span data-vi="Học nhanh, gỡ bug lì, tối ưu hiệu năng, làm việc nhóm không drama."
+           data-en="Fast learner, stubborn debugger, performance tuner, low-drama teammate.">Fast learner, stubborn debugger, performance tuner, low-drama teammate.</span></div>
+        <div class="kv-row"><span class="label" data-vi="bài_toán_khó:" data-en="hardest_problem:">hardest_problem:</span><span data-vi="Tính năng multi-skill cho call center mà chưa ai nắm rõ logic - kể cả khách. Tự đào domain, đề xuất thiết kế, demo xong khách gật đầu."
+           data-en="Multi-skill routing for a call center whose logic nobody fully understood - the client included. Dug into the domain, proposed a design, demoed it, got the nod.">Multi-skill routing for a call center whose logic nobody fully understood - the client included. Dug into the domain, proposed a design, demoed it, got the nod.</span></div>
+        <div class="kv-row"><span class="label" data-vi="production:" data-en="production:">production:</span><span data-vi="Một truy vấn chậm đến mức chạy xong kịp pha cà phê. Thêm index + cache - giờ không còn kịp pha nữa."
+           data-en="A query slow enough to brew coffee during. Added indexing + caching - now there’s no time for coffee.">A query slow enough to brew coffee during. Added indexing + caching - now there’s no time for coffee.</span></div>
+        <div class="kv-row"><span class="label" data-vi="cách_debug:" data-en="debug_strategy:">debug_strategy:</span><span data-vi="console.log → print → nhìn chằm chằm vào màn hình → giải thích cho con mèo → tự hiểu ra." data-en="console.log → print → stare at the screen → explain it to the cat → figure it out.">console.log → print → stare at the screen → explain it to the cat → figure it out.</span></div>
       </div>
     </div>
   </div>
@@ -364,53 +409,73 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
 
     <div class="stack rv">
       <div class="cell">
-        <div class="cell-h"><b data-vi="ngôn_ngữ" data-en="languages">languages</b><span>[4]</span></div>
+        <div class="cell-h"><b data-vi="ngôn_ngữ" data-en="languages">languages</b><span>[6]</span></div>
         <div class="chips">
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt=""/>TypeScript</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt=""/>JavaScript</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt=""/>Python</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt=""/>Node.js</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" alt=""/>Go</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt=""/>C#</span>
         </div>
       </div>
       <div class="cell">
-        <div class="cell-h"><b>frameworks</b><span>[9]</span></div>
+        <div class="cell-h"><b>frameworks</b><span>[12]</span></div>
         <div class="chips">
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt=""/>React</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt=""/>Next.js</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt=""/>NestJS</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt=""/>FastAPI</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt=""/>.NET</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt=""/>Redux</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt=""/>GraphQL</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt=""/>Tailwind</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" alt=""/>MUI</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" alt=""/>Jest</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt=""/>Vite</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.simpleicons.org/capacitor" alt=""/>Capacitor</span>
         </div>
       </div>
       <div class="cell">
-        <div class="cell-h"><b data-vi="cơ_sở_dữ_liệu" data-en="databases">databases</b><span>[3]</span></div>
+        <div class="cell-h"><b data-vi="dữ_liệu" data-en="data">data</b><span>[5]</span></div>
         <div class="chips">
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt=""/>PostgreSQL</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt=""/>MySQL</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt=""/>MSSQL</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/influxdb/influxdb-original.svg" alt=""/>InfluxDB</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" alt=""/>Kafka</span>
         </div>
       </div>
       <div class="cell">
-        <div class="cell-h"><b>devops_cloud</b><span>[5]</span></div>
+        <div class="cell-h"><b>devops_cloud</b><span>[7]</span></div>
         <div class="chips">
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt=""/>Docker</span>
-          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt=""/>AWS</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/amazonaws.svg" alt=""/>AWS</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt=""/>Azure</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt=""/>GitHub</span>
           <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt=""/>Vercel</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" alt=""/>Grafana</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.simpleicons.org/keycloak" alt=""/>Keycloak</span>
         </div>
       </div>
       <div class="cell">
         <div class="cell-h"><b>ai_tools</b><span>[4]</span></div>
-        <div class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">Grok</span><span class="chip">NotebookLM</span></div>
+        <div class="chips">
+          <span class="chip"><img loading="lazy" src="https://cdn.simpleicons.org/claude" alt=""/>Claude Code</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg" alt=""/>ChatGPT</span>
+          <span class="chip"><img loading="lazy" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/grok.svg" alt=""/>Grok</span>
+          <span class="chip"><img loading="lazy" src="https://cdn.simpleicons.org/notebooklm" alt=""/>NotebookLM</span>
+        </div>
       </div>
       <div class="cell">
         <div class="cell-h"><b data-vi="phương_pháp" data-en="practice">practice</b><span>[5]</span></div>
-        <div class="chips"><span class="chip">Agile/Scrum</span><span class="chip">REST</span><span class="chip">CI/CD</span><span class="chip">Code Review</span><span class="chip">TDD</span></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>Agile/Scrum</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-1"/></svg>REST</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z"/></svg>CI/CD</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4M13 3l-3 3 3 3"/></svg>Code Review</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M7.5 12.5l3 3 6-7"/></svg>TDD</span>
+        </div>
       </div>
     </div>
   </div>
@@ -424,19 +489,52 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
 
     <div class="log">
       <div class="commit rv">
-        <div class="commit-meta"><span class="hash">HEAD</span><span data-vi="06/2026 → nay" data-en="06/2026 → present">06/2026 → present</span></div>
-        <div class="commit-card short">
-          <div><h3 class="proj-t">Oceannet Software</h3><div class="proj-sub">Fullstack Developer</div></div>
-          <div class="now"><span class="st on"><span class="led"></span><span data-vi="ĐANG LÀM VIỆC" data-en="CURRENT">CURRENT</span></span></div>
+        <div class="commit-meta"><span class="hash">HEAD</span><span data-vi="06/2026 → nay" data-en="06/2026 → present">06/2026 → present</span><span data-vi="1 dự án" data-en="1 project">1 project</span></div>
+        <div class="company">
+          <div class="company-h" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+            <div><h3 class="proj-t">Oceannet Software</h3><div class="proj-sub">Fullstack Developer · <span data-vi="nền tảng năng lượng cho data center &amp; cụm GPU AI" data-en="energy platform for data centers &amp; AI GPU clusters">energy platform for data centers &amp; AI GPU clusters</span></div></div>
+            <span class="st on"><span class="led"></span><span data-vi="ĐANG LÀM VIỆC" data-en="CURRENT">CURRENT</span></span>
+          </div>
+
+          <div class="commit-card">
+            <div>
+              <div class="sub-idx">└─ 01</div><h4 class="proj-t sm">BENTAUS</h4><div class="proj-sub">Energy-aware Compute · Ziani</div>
+              <p class="proj-sub" style="margin-top:14px;line-height:1.7" data-vi="Thu thập dữ liệu điện, đồng hồ và giá điện thị trường theo thời gian thực, rồi tự động điều chỉnh công suất GPU/CPU (power cap, demand response, cắt giảm khi giá cao)." data-en="Streams facility power, meter and electricity-market data in real time, then automatically tunes GPU/CPU power - power caps, demand response, curtailment when prices spike.">Streams facility power, meter and electricity-market data in real time, then automatically tunes GPU/CPU power - power caps, demand response, curtailment when prices spike.</p>
+            </div>
+            <div>
+              <ul class="list">
+                <li data-vi="Phát triển API dữ liệu site bằng FastAPI (giá LMP, PUE, Redfish, lệnh inband, license) và dataset Energy/Economics cho dashboard doanh nghiệp." data-en="Built the site data API in FastAPI (LMP pricing, PUE, Redfish, inband commands, licensing) plus Energy/Economics datasets for the enterprise dashboard.">Built the site data API in FastAPI (LMP pricing, PUE, Redfish, inband commands, licensing) plus Energy/Economics datasets for the enterprise dashboard.</li>
+                <li data-vi="Viết logic điều phối bằng Go: phản hồi theo giá điện, curtailment (min của cap / % / sản lượng), ramp-down demand response và kiểm tra an toàn soft-start." data-en="Wrote Go orchestration logic: price response, curtailment (min of cap / % / volume), demand-response ramp-down and soft-start safety checks.">Wrote Go orchestration logic: price response, curtailment (min of cap / % / volume), demand-response ramp-down and soft-start safety checks.</li>
+                <li data-vi="Xây API giới hạn công suất CPU (kể cả fallback cho AMD EPYC) và bật/tắt model AI inference trên máy GPU qua lệnh inband." data-en="Shipped a CPU power-capping API (with AMD EPYC fallback) and start/stop control of AI inference models on GPU boxes via inband commands.">Shipped a CPU power-capping API (with AMD EPYC fallback) and start/stop control of AI inference models on GPU boxes via inband commands.</li>
+                <li data-vi="Tích hợp đăng nhập OIDC (Keycloak) với session cookie HttpOnly, phân quyền theo role/site và quản trị người dùng." data-en="Integrated OIDC sign-in (Keycloak) with HttpOnly session cookies, role/site authorization and user administration.">Integrated OIDC sign-in (Keycloak) with HttpOnly session cookies, role/site authorization and user administration.</li>
+                <li data-vi="Dashboard React real-time trên Kafka + InfluxDB: panel năng lượng live, tự đổi đơn vị, badge nguồn gốc dữ liệu - hiển thị N/A thay vì số liệu giả khi dữ liệu cũ." data-en="Real-time React dashboard on Kafka + InfluxDB: live energy panels, adaptive units, data-provenance badges - showing N/A instead of fake numbers when data goes stale.">Real-time React dashboard on Kafka + InfluxDB: live energy panels, adaptive units, data-provenance badges - showing N/A instead of fake numbers when data goes stale.</li>
+                <li data-vi="Dựng CI/CD build-once trên 6+ repo: image đẩy lên GHCR, deploy từng site theo digest với health check và rollback." data-en="Set up build-once CI/CD across 6+ repos: images pushed to GHCR, deployed site-by-site by digest with health checks and rollback.">Set up build-once CI/CD across 6+ repos: images pushed to GHCR, deployed site-by-site by digest with health checks and rollback.</li>
+              </ul>
+              <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Go</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">ECharts</span><span class="tag">Kafka</span><span class="tag">InfluxDB</span><span class="tag">PostgreSQL</span><span class="tag">Keycloak</span><span class="tag">NVML</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="commit rv">
         <div class="commit-meta"><span class="hash">e81b07c</span><span>01/2026 → 05/2026</span></div>
-        <div class="commit-card short">
-          <div><h3 class="proj-t">Vinsmart Future</h3><div class="proj-sub">Fullstack Developer</div></div>
-          <div class="now">5 <span data-vi="tháng" data-en="months">months</span></div>
+        <div class="commit-card">
+          <div>
+            <h3 class="proj-t">Vinsmart Future</h3><div class="proj-sub">Fullstack Developer · Healthcare</div>
+            <p class="proj-sub" style="margin-top:14px;line-height:1.7" data-vi="Phát triển các ứng dụng nội bộ cho hệ thống bệnh viện Vinmec, phục vụ bác sĩ và nhân viên y tế trong công việc hằng ngày." data-en="Developed internal applications for the Vinmec hospital network, used by doctors and medical staff in their daily work.">Developed internal applications for the Vinmec hospital network, used by doctors and medical staff in their daily work.</p>
+            <div class="now" style="justify-self:start;margin-top:14px">5 <span data-vi="tháng" data-en="months">months</span></div>
+          </div>
+          <div>
+              <ul class="list">
+                <li data-vi="Xây dựng tính năng fullstack với C# (.NET) ở backend và ReactJS ở frontend cho các ứng dụng nội bộ của bệnh viện." data-en="Built fullstack features with C# (.NET) on the backend and ReactJS on the frontend for the hospital's internal applications.">Built fullstack features with C# (.NET) on the backend and ReactJS on the frontend for the hospital's internal applications.</li>
+                <li data-vi="Làm việc với bác sĩ và nhân viên để hiểu quy trình thực tế, chuyển thành giao diện đơn giản, dễ dùng trong môi trường bận rộn." data-en="Worked with doctors and staff to understand real workflows and turn them into simple, easy-to-use screens for a busy clinical setting.">Worked with doctors and staff to understand real workflows and turn them into simple, easy-to-use screens for a busy clinical setting.</li>
+                <li data-vi="Thiết kế và phát triển REST API, xử lý nghiệp vụ và dữ liệu một cách chính xác, bảo mật." data-en="Designed and developed REST APIs, handling business logic and data accurately and securely.">Designed and developed REST APIs, handling business logic and data accurately and securely.</li>
+                <li data-vi="Phối hợp với team để sửa lỗi, cải thiện hiệu năng và hỗ trợ triển khai lên môi trường thật." data-en="Collaborated with the team to fix bugs, improve performance and support releases to production.">Collaborated with the team to fix bugs, improve performance and support releases to production.</li>
+              </ul>
+              <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">ReactJS</span><span class="tag">REST API</span></div>
+          </div>
         </div>
+      </div>
       </div>
 
       <div class="commit rv">
@@ -449,7 +547,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
             <div>
               <ul class="list">
                 <li data-vi="Làm việc trực tiếp với khách hàng để phân tích yêu cầu, lên kế hoạch và triển khai giải pháp riêng." data-en="Worked directly with clients to gather requirements, plan, and deliver tailored solutions.">Worked directly with clients to gather requirements, plan, and deliver tailored solutions.</li>
-                <li data-vi="Xây mô phỏng toàn bộ luồng call center — tiếp nhận, định tuyến, phản hồi agent, ghi log — để dự báo vận hành." data-en="Built an end-to-end call center simulation — intake, routing, agent response, logging — to forecast operations.">Built an end-to-end call center simulation — intake, routing, agent response, logging — to forecast operations.</li>
+                <li data-vi="Xây mô phỏng toàn bộ luồng call center - tiếp nhận, định tuyến, phản hồi agent, ghi log - để dự báo vận hành." data-en="Built an end-to-end call center simulation - intake, routing, agent response, logging - to forecast operations.">Built an end-to-end call center simulation - intake, routing, agent response, logging - to forecast operations.</li>
                 <li data-vi="Thiết kế và tối ưu RESTful API cùng hiệu năng database với NestJS." data-en="Designed and tuned RESTful APIs and database performance with NestJS.">Designed and tuned RESTful APIs and database performance with NestJS.</li>
                 <li data-vi="Review code, viết test, phối hợp Docker + CI/CD để deploy nhất quán giữa các môi trường." data-en="Code reviews, tests, and Docker + CI/CD to keep deployments consistent across environments.">Code reviews, tests, and Docker + CI/CD to keep deployments consistent across environments.</li>
               </ul>
@@ -501,17 +599,23 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
         </div>
         <div class="proj-body">
           <div class="proj-row">
-            <h3 class="proj-name">Luyện Tiếng Trung</h3>
+            <h3 class="proj-name">Tinh Tiem Xan</h3>
             <a class="go" href="https://tinhtiemxan.com" target="_blank" rel="noopener noreferrer">tinhtiemxan.com ↗</a>
           </div>
           <p class="proj-desc" data-vi="Nền tảng học tiếng Trung cho người Việt đi làm: từ vựng HSK kết hợp luyện hội thoại công sở với AI."
              data-en="A Chinese-learning platform for Vietnamese professionals: HSK vocabulary meets workplace conversation practice with AI.">A Chinese-learning platform for Vietnamese professionals: HSK vocabulary meets workplace conversation practice with AI.</p>
           <ul class="list">
-            <li data-vi="Flashcard lặp lại ngắt quãng bằng thuật toán FSRS" data-en="Spaced-repetition flashcards powered by the FSRS algorithm">Spaced-repetition flashcards powered by the FSRS algorithm</li>
-            <li data-vi="AI roleplay các tình huống đi làm, từ điển, luyện nghe" data-en="AI roleplay of real work situations, dictionary, listening drills">AI roleplay of real work situations, dictionary, listening drills</li>
-            <li data-vi="Mini game, nhiệm vụ, bảng xếp hạng, giới thiệu bạn bè, gói trả phí" data-en="Mini-games, missions, leaderboard, referrals and paid plans">Mini-games, missions, leaderboard, referrals and paid plans</li>
+            <li data-vi="Flashcard HSK 2.0 &amp; 3.0 lặp lại ngắt quãng bằng thuật toán FSRS, bộ thẻ riêng có thể chia sẻ, thống kê ôn tập" data-en="HSK 2.0 &amp; 3.0 flashcards scheduled by the FSRS spaced-repetition algorithm, shareable custom decks and review stats">HSK 2.0 &amp; 3.0 flashcards scheduled by the FSRS spaced-repetition algorithm, shareable custom decks and review stats</li>
+            <li data-vi="Khóa học HSK theo bài/bước, bài kiểm tra xếp lớp, lộ trình nền tảng (pinyin, bộ thủ, quy tắc âm), luyện nói và thứ tự nét chữ" data-en="Step-by-step HSK courses, placement test, foundation track (pinyin, radicals, sound rules), speaking practice and stroke-order animation">Step-by-step HSK courses, placement test, foundation track (pinyin, radicals, sound rules), speaking practice and stroke-order animation</li>
+            <li data-vi="AI roleplay tình huống công sở (OpenAI) và chấm bài Viết trong đề thi thử HSK bằng Gemini" data-en="AI roleplay of workplace situations (OpenAI) and AI grading of the Writing section in HSK mock exams (Gemini)">AI roleplay of workplace situations (OpenAI) and AI grading of the Writing section in HSK mock exams (Gemini)</li>
+            <li data-vi="Ngữ pháp kèm worksheet in được, nghe chép chính tả &amp; shadowing từ transcript YouTube, từ điển, bài nghe" data-en="Grammar with printable worksheets, dictation &amp; shadowing from YouTube transcripts, dictionary and listening lessons">Grammar with printable worksheets, dictation &amp; shadowing from YouTube transcripts, dictionary and listening lessons</li>
+            <li data-vi="9 mini game, XP, nhiệm vụ hằng ngày, bảng xếp hạng, giới thiệu bạn bè và hệ thống năng lượng mở bài" data-en="9 mini-games, XP, daily missions, leaderboard, referrals and an energy system for unlocking lessons">9 mini-games, XP, daily missions, leaderboard, referrals and an energy system for unlocking lessons</li>
+            <li data-vi="Thanh toán VietQR chuyển khoản + webhook SePay, mã khuyến mãi, gói trả phí" data-en="Paid plans via VietQR bank transfer with SePay webhook confirmation and promo codes">Paid plans via VietQR bank transfer with SePay webhook confirmation and promo codes</li>
+            <li data-vi="Trang admin ~25 màn: CMS giáo trình, doanh thu, email campaign (Brevo), analytics truy cập, audit log" data-en="~25-page admin: curriculum CMS, revenue, email campaigns (Brevo), traffic analytics, audit log">~25-page admin: curriculum CMS, revenue, email campaigns (Brevo), traffic analytics, audit log</li>
+            <li data-vi="CI/CD GitHub Actions → build image Docker lên GHCR → deploy VPS qua SSH với healthcheck, sau reverse proxy Caddy" data-en="GitHub Actions CI/CD → Docker images on GHCR → SSH deploy to a VPS with healthchecks behind a Caddy reverse proxy">GitHub Actions CI/CD → Docker images on GHCR → SSH deploy to a VPS with healthchecks behind a Caddy reverse proxy</li>
           </ul>
-          <div class="tags"><span class="tag">Next.js 15</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI</span><span class="tag">Docker</span></div>
+          <div class="tags"><span class="tag">Next.js 15</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind 4</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL 16</span><span class="tag">FSRS</span><span class="tag">OpenAI</span><span class="tag">Gemini</span><span class="tag">Docker</span></div>
+          <div class="pmeta"><div><b>165</b><span class="label" data-vi="commit" data-en="commits">commits</span></div><div><b>33</b><span class="label">API routers</span></div><div><b>64</b><span class="label" data-vi="bảng DB" data-en="DB models">DB models</span></div><div><b>~110</b><span class="label" data-vi="trang" data-en="pages">pages</span></div></div>
         </div>
       </article>
 
@@ -531,16 +635,22 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
         <div class="proj-body">
           <div class="proj-row">
             <h3 class="proj-name">Consen</h3>
-            <span class="wip">Android · iOS soon</span>
+            <span class="wip" data-vi="Android (bản test) · iOS sắp có" data-en="Android (test build) · iOS soon">Android (test build) · iOS soon</span>
           </div>
           <p class="proj-desc" data-vi="Game nuôi mèo chibi hơi bựa, lấy bối cảnh đời sống miền Tây: vừa “hầu hạ” mèo, vừa khám phá văn hóa Nam Bộ."
              data-en="A cheeky chibi cat-raising game set in Vietnam’s Mekong Delta: serve your cats while discovering Southern Vietnamese culture.">A cheeky chibi cat-raising game set in Vietnam’s Mekong Delta: serve your cats while discovering Southern Vietnamese culture.</p>
           <ul class="list">
-            <li data-vi="Chăm mèo, sinh sản và sưu tầm bộ lông; mở quán cà phê chòi mèo" data-en="Care, breeding and coat collecting; open your own cat café">Care, breeding and coat collecting; open your own cat café</li>
-            <li data-vi="Chợ nổi, nấu ăn, ô ăn quan, thả diều — văn hóa miền Tây trong gameplay" data-en="Floating market, cooking, Ô ăn quan, kites — Mekong culture as gameplay">Floating market, cooking, Ô ăn quan, kites — Mekong culture as gameplay</li>
-            <li data-vi="Core logic TypeScript thuần có test; pipeline art sinh bằng code; kinh tế game tự thiết kế" data-en="Pure, tested TypeScript core; code-generated art pipeline; self-designed game economy">Pure, tested TypeScript core; code-generated art pipeline; self-designed game economy</li>
+            <li data-vi="Mèo có “đời sống” mô phỏng: đói, ngủ, đi vệ sinh, đánh nhau, chơi, sinh sản, lớn lên - kèm tính cách &amp; tật riêng ghi trong “sổ mèo”" data-en="Cats with a simulated life - hunger, sleep, litter, fights, play, breeding, growing up - plus personalities and quirks logged in a cat book">Cats with a simulated life - hunger, sleep, litter, fights, play, breeding, growing up - plus personalities and quirks logged in a cat book</li>
+            <li data-vi="Chăm sóc góc nhìn thứ nhất: vuốt ve, tắm chậu, cắt móng; nhà búp bê 2.5D 3 phòng với nội thất phân hạng thường/tốt/hiếm" data-en="First-person care scenes (petting, basin bath, nail trim); a 2.5D three-room dollhouse with common/good/rare furniture">First-person care scenes (petting, basin bath, nail trim); a 2.5D three-room dollhouse with common/good/rare furniture</li>
+            <li data-vi="Quán cà phê chòi mèo: chỗ ngồi, nhân viên, menu, mở rộng đất, trang trí theo mùa (Tết theo lịch thật)" data-en="Cat café: seats, staff, menu, land expansion and seasonal decor (Tết follows the real calendar)">Cat café: seats, staff, menu, land expansion and seasonal decor (Tết follows the real calendar)</li>
+            <li data-vi="Bản đồ thế giới góc xiên: chợ nổi, ruộng lúa mùa nước nổi, vườn, nấu ăn, cúng cơm, công viên thả diều &amp; ô ăn quan, xe ba gác giao hàng" data-en="Isometric world map: floating market, flood-season rice paddy, garden, cooking, ancestor offerings, kites &amp; Ô ăn quan park, cargo-tricycle deliveries">Isometric world map: floating market, flood-season rice paddy, garden, cooking, ancestor offerings, kites &amp; Ô ăn quan park, cargo-tricycle deliveries</li>
+            <li data-vi="50+ bộ trang phục cho mèo, chuỗi nhiệm vụ “Hành trình”, bảng việc nhà và mini game toán để can mèo đánh nhau" data-en="50+ cat costume sets, a Journey quest line, chores board and math mini-games to break up cat fights">50+ cat costume sets, a Journey quest line, chores board and math mini-games to break up cat fights</li>
+            <li data-vi="Core logic TypeScript thuần, RNG tất định (mulberry32), 42 file test / ~518 test case, test mô phỏng kinh tế để giữ nhịp game" data-en="Pure TypeScript core with deterministic RNG (mulberry32), 42 test files / ~518 cases, and a money-simulation test that enforces economy pacing">Pure TypeScript core with deterministic RNG (mulberry32), 42 test files / ~518 cases, and a money-simulation test that enforces economy pacing</li>
+            <li data-vi="Pipeline art sinh bằng code: ~120 script Python vẽ SVG → bake WebP &amp; atlas; âm thanh tổng hợp bằng Web Audio" data-en="Procedural art pipeline: ~120 Python scripts draw SVGs → baked to WebP &amp; atlases; audio synthesized with Web Audio">Procedural art pipeline: ~120 Python scripts draw SVGs → baked to WebP &amp; atlases; audio synthesized with Web Audio</li>
+            <li data-vi="Lưu game an toàn (ghi file atomic + backup qua Capacitor Filesystem, IndexedDB trên web) có versioning &amp; migration; profiling frame-time bằng Playwright, bot autoplay để QA" data-en="Crash-safe saves (atomic write + backup via Capacitor Filesystem, IndexedDB on web) with versioned migrations; Playwright frame-time profiling and an autoplay QA bot">Crash-safe saves (atomic write + backup via Capacitor Filesystem, IndexedDB on web) with versioned migrations; Playwright frame-time profiling and an autoplay QA bot</li>
           </ul>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">PixiJS</span><span class="tag">Preact</span><span class="tag">Vite</span><span class="tag">Capacitor</span><span class="tag">RevenueCat</span><span class="tag">AdMob</span></div>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">PixiJS 8</span><span class="tag">Preact</span><span class="tag">Signals</span><span class="tag">Vite</span><span class="tag">Vitest</span><span class="tag">Capacitor 8</span><span class="tag">Android</span><span class="tag">Python (art tools)</span><span class="tag">Web Audio</span><span class="tag">Playwright</span></div>
+          <div class="pmeta"><div><b>68</b><span class="label" data-vi="commit" data-en="commits">commits</span></div><div><b>~518</b><span class="label" data-vi="test case" data-en="tests">tests</span></div><div><b>50+</b><span class="label" data-vi="trang phục" data-en="costumes">costumes</span></div><div><b>~8.5k</b><span class="label">assets</span></div></div>
         </div>
       </article>
     </div>
@@ -593,6 +703,15 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #2a2a2a;font:400
   </div>
 </footer>
 
+<!-- MINI TERMINAL -->
+<div id="tx" role="dialog" aria-modal="true" aria-label="Terminal">
+  <div class="term">
+    <div class="term-head"><i></i><i></i><i></i><span style="margin-left:8px">khang@portfolio: ~</span><button id="txClose" aria-label="Close">[esc]</button></div>
+    <div id="txOut"></div>
+    <form class="tx-in" id="txForm" autocomplete="off"><span>$</span><input id="txIn" spellcheck="false" aria-label="Command"/></form>
+  </div>
+</div>
+
 <script>
 // local clock
 const clock = document.getElementById('clock');
@@ -619,6 +738,92 @@ function setLang(l){
 let saved = null;
 try { saved = localStorage.getItem('lang'); } catch (e) {}
 if (saved === 'vi') setLang('vi');
+// mini terminal
+(() => {
+  const box = document.getElementById('tx'), out = document.getElementById('txOut'), inp = document.getElementById('txIn');
+  const L = () => document.documentElement.lang === 'vi' ? 'vi' : 'en';
+  const t = (vi, en) => L() === 'vi' ? vi : en;
+  const hist = []; let hi = 0, booted = false;
+  const print = (text, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); out.scrollTop = out.scrollHeight; return d; };
+  const link = (label, href) => { const d = print(''); const a = document.createElement('a'); a.href = href; a.textContent = label; if (!href.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } d.appendChild(a); };
+  const go = id => { close(); document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
+  const cat = () => { const c = document.createElement('div'); c.className = 'cat-run'; c.textContent = '🐈'; document.body.appendChild(c); setTimeout(() => c.remove(), 4200); };
+  const cmds = {
+    help: () => print(t(
+`Lệnh có sẵn:
+  whoami      tôi là ai
+  about       về tôi
+  stack       công nghệ hay dùng
+  work        kinh nghiệm
+  projects    dự án cá nhân
+  contact     liên hệ
+  cv          mở CV
+  lang vi|en  đổi ngôn ngữ
+  coffee      ☕
+  clear       xoá màn hình
+  exit        đóng terminal
+(còn vài lệnh ẩn nữa 👀)`,
+`Available commands:
+  whoami      who am I
+  about       about me
+  stack       daily toolkit
+  work        experience
+  projects    side projects
+  contact     get in touch
+  cv          open my resume
+  lang vi|en  switch language
+  coffee      ☕
+  clear       clear the screen
+  exit        close the terminal
+(plus a few hidden ones 👀)`)),
+    whoami: () => print(t('Lê Tuấn Khang - Fullstack Developer, 4+ năm. Không phải TikToker.', 'Lê Tuấn Khang - Fullstack Developer, 4+ years. Not a TikToker.')),
+    about: () => go('about'),
+    stack: () => { print('languages: TypeScript, JavaScript, Python, Go, C#\nbackend:   NestJS, FastAPI, .NET, GraphQL\nfrontend:  React, Next.js, Redux, Tailwind, MUI\ndata:      PostgreSQL, MySQL, MSSQL, InfluxDB, Kafka\ninfra:     Docker, AWS, Azure, GitHub Actions, Grafana'); },
+    work: () => print('Oceannet Software   06/2026 → now   Bentaus (energy + GPU)\nVinsmart Future     01/2026 → 05/2026   Vinmec (healthcare)\nTMA Solutions       08/2022 → 01/2026   CINAREO · 24R-HUMANA · DYNAGILITY'),
+    projects: () => { print('Tinh Tiem Xan  - ' + t('app học tiếng Trung cho người đi làm', 'Chinese for working professionals')); link('  → tinhtiemxan.com', 'https://tinhtiemxan.com'); print('Consen         - ' + t('game nuôi mèo miền Tây (đang phát triển)', 'Mekong cat-raising game (in dev)')); },
+    contact: () => { link('email    → Khangletuan098@gmail.com', 'mailto:Khangletuan098@gmail.com'); link('linkedin → linkedin.com/in/tuankhang-it', 'https://www.linkedin.com/in/tuankhang-it/'); },
+    cv: () => { window.open('./asset/TuanKhangCVFS.pdf', '_blank', 'noopener'); print(t('Đang mở CV…', 'Opening resume…')); },
+    lang: a => { if (a === 'vi' || a === 'en') { setLang(a); print(a === 'vi' ? 'Đã chuyển sang tiếng Việt.' : 'Switched to English.'); } else print('usage: lang vi|en', 'e'); },
+    coffee: () => print(t('☕ Đang pha… xong. Năng suất +20%, giấc ngủ -1 tiếng.', '☕ Brewing… done. Productivity +20%, sleep -1h.')),
+    meo: () => { cat(); print(t('Meo meo. Con sen đã được triệu hồi.', 'Meow. Servant summoned.')); },
+    cat: a => a ? print(t('cat: ' + a + ': mèo đi chơi rồi', 'cat: ' + a + ': the cat is out')) : cmds.meo(),
+    sudo: a => print(/hire/.test(a || '') ? t('Quyền đã được cấp. Gửi mail cho tôi nhé → contact', 'Permission granted. Drop me a line → contact') : t('khang không có trong file sudoers. Sự việc này sẽ được báo cáo… cho con mèo.', 'khang is not in the sudoers file. This incident will be reported… to the cat.')),
+    ls: () => print('about/  stack/  work/  projects/  resume.pdf  secret_plans.txt'),
+    rm: () => print(t('Thôi, đừng. Tôi mới build xong.', 'Please don\'t. I just shipped this.'), 'e'),
+    date: () => print(new Date().toLocaleString(L() === 'vi' ? 'vi-VN' : 'en-GB', {timeZone:'Asia/Ho_Chi_Minh'}) + ' ICT'),
+    echo: a => print(a || ''),
+    clear: () => { out.textContent = ''; },
+    exit: () => close(),
+  };
+  cmds['secret_plans.txt'] = () => print(t('1. Ship Consen\n2. Ngủ đủ 8 tiếng\n3. (2) là đùa thôi', '1. Ship Consen\n2. Sleep 8 hours\n3. (2) was a joke'));
+  function run(line) {
+    print('$ ' + line, 'u');
+    const [c, ...rest] = line.trim().split(/\s+/); const a = rest.join(' ');
+    if (!c) return;
+    if (c === 'cat' && a === 'secret_plans.txt') return cmds['secret_plans.txt']();
+    const f = cmds[c.toLowerCase()];
+    f ? f(a) : print(t(`${c}: không tìm thấy lệnh. Gõ "help" thử xem.`, `${c}: command not found. Try "help".`), 'e');
+  }
+  function open() {
+    box.classList.add('open');
+    if (!booted) { booted = true; print(t('Chào mừng tới ~/portfolio. Gõ "help" để bắt đầu.', 'Welcome to ~/portfolio. Type "help" to get started.')); }
+    setTimeout(() => inp.focus(), 0);
+  }
+  function close() { box.classList.remove('open'); }
+  document.getElementById('txBtn').addEventListener('click', open);
+  document.getElementById('txClose').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.getElementById('txForm').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; if (v.trim()) { hist.push(v); hi = hist.length; } run(v); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' && hi > 0) { inp.value = hist[--hi]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; e.preventDefault(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && box.classList.contains('open')) return close();
+    const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if ((e.key === '/' || e.key === '`') && !typing && !box.classList.contains('open')) { e.preventDefault(); open(); }
+  });
+})();
 </script>
 </body>
 </html>
